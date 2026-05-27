@@ -90,6 +90,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <ul className="mt-2 space-y-1.5">
                 <li><Link href={p("/about/methodology")} className="hover:text-white">{locale === "es" ? "Metodología" : "Methodology"}</Link></li>
                 <li><Link href={p("/about/privacy")} className="hover:text-white">{locale === "es" ? "Privacidad" : "Privacy"}</Link></li>
+                <li><Link href={p("/terms")} className="hover:text-white">{locale === "es" ? "Términos" : "Terms"}</Link></li>
                 <li><Link href={p("/about/accessibility")} className="hover:text-white">{locale === "es" ? "Accesibilidad" : "Accessibility"}</Link></li>
                 <li><Link href={p("/about/security")} className="hover:text-white">{locale === "es" ? "Seguridad" : "Security"}</Link></li>
                 <li><Link href={p("/about/open-source")} className="hover:text-white">{locale === "es" ? "Código abierto" : "Open source"}</Link></li>

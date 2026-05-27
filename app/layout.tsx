@@ -3,6 +3,7 @@ import { Inter, Newsreader } from "next/font/google";
 import { baseMetadata, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { OfflineStatus } from "@/components/OfflineStatus";
+import { CookieNoticeRoot } from "@/components/CookieNoticeRoot";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -60,6 +61,7 @@ export default function RootLayout({
         {children}
         <ServiceWorkerRegistrar />
         <OfflineStatus />
+        <CookieNoticeRoot />
       </body>
     </html>
   );

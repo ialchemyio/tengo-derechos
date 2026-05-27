@@ -25,6 +25,17 @@ const nextConfig: NextConfig = {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",
           },
+          // Permissions-Policy: explicitly deny every powerful feature we
+          // never use, so future third-party scripts/iframes can't ask the
+          // browser for camera, microphone, geolocation, USB, etc. on
+          // behalf of our origin. `self` reserved for two features we
+          // legitimately may need someday (fullscreen for the embed cards;
+          // web-share for the WhatsApp button; payment for Stripe).
+          {
+            key: "Permissions-Policy",
+            value:
+              "accelerometer=(), ambient-light-sensor=(), autoplay=(self), battery=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), gamepad=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), otp-credentials=(), payment=(self), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), storage-access=(), usb=(), web-share=(self), xr-spatial-tracking=()",
+          },
         ],
       },
       {

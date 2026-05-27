@@ -34,6 +34,7 @@ const enRoutes = [
   "/embed",
   "/prepare",
   "/disclaimer",
+  "/terms",
 ];
 
 const esRoutes = enRoutes.map((p) => (p === "/" ? "/es" : `/es${p}`));

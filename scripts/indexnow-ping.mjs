@@ -65,6 +65,10 @@ const STATIC_PATHS = [
   "/impact",
   "/donate",
   "/es/donate",
+  "/terms",
+  "/es/terms",
+  "/disclaimer",
+  "/es/disclaimer",
 ];
 
 const urlList = STATIC_PATHS.map((p) => `${SITE}${p}`);

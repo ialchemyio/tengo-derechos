@@ -113,6 +113,18 @@ export function DonationCard({ locale }: { locale: Locale }) {
         {locale === "es" ? "Hacer donación mensual" : "Make this a monthly gift"}
       </label>
 
+      {/* FTC-style recurring-billing disclosure. Mirrors what Stripe Checkout
+          will show on its own confirmation screen, but surfaces it BEFORE the
+          user clicks Donate so there is zero room for "surprise billing"
+          complaints. Only renders when the recurring box is checked. */}
+      {monthly ? (
+        <p className="mt-2 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
+          {locale === "es"
+            ? "Se te cobrará cada mes en el mismo día del calendario hasta que canceles. Cancela en cualquier momento escribiendo a donate@tengoderechos.org — sin costos, sin condiciones."
+            : "You will be charged every month on the same calendar day until you cancel. Cancel anytime by emailing donate@tengoderechos.org — no fees, no questions."}
+        </p>
+      ) : null}
+
       <p className="mt-4 rounded-xl bg-[var(--brand-soft)] p-3 text-sm text-[var(--brand-deep)]">
         {impact}
       </p>
@@ -143,6 +155,54 @@ export function DonationCard({ locale }: { locale: Locale }) {
           {msg}
         </p>
       ) : null}
+
+      {/* Legal-acceptance fineprint shown to every donor at the moment of
+          donation. Donations imply acceptance of Terms + Privacy. Direct
+          links so a regulator (FTC, CA AG) can verify both were one click
+          away from the checkout action. */}
+      <p className="mt-3 text-[11px] leading-relaxed text-zinc-500">
+        {locale === "es" ? (
+          <>
+            Al donar aceptas nuestros{" "}
+            <a
+              href="/es/terms"
+              className="underline decoration-zinc-400 underline-offset-2 hover:text-zinc-700"
+            >
+              Términos
+            </a>{" "}
+            y{" "}
+            <a
+              href="/es/about/privacy"
+              className="underline decoration-zinc-400 underline-offset-2 hover:text-zinc-700"
+            >
+              Política de privacidad
+            </a>
+            . El pago lo procesa Stripe. Nunca vemos el número de tu tarjeta.
+            Estado 501(c)(3) pendiente — consulta con tu asesor fiscal sobre
+            deducibilidad.
+          </>
+        ) : (
+          <>
+            By donating you accept our{" "}
+            <a
+              href="/terms"
+              className="underline decoration-zinc-400 underline-offset-2 hover:text-zinc-700"
+            >
+              Terms
+            </a>{" "}
+            and{" "}
+            <a
+              href="/about/privacy"
+              className="underline decoration-zinc-400 underline-offset-2 hover:text-zinc-700"
+            >
+              Privacy Policy
+            </a>
+            . Payment is processed by Stripe; we never see your card number.
+            501(c)(3) status pending — consult your tax advisor about
+            deductibility.
+          </>
+        )}
+      </p>
     </div>
   );
 }

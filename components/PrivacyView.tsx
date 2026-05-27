@@ -65,7 +65,7 @@ const COPY: Record<
       {
         h: "Quick Exit",
         body: [
-          "Every emergency page carries a Quick Exit button that immediately replaces the current tab with /weather, a neutral cover page. The Quick Exit destination is also indexed as noindex so it does not appear in browser history search results.",
+          "Every emergency page carries a Quick Exit button that immediately replaces the current tab with google.com — the same industry-standard pattern used by RAINN, the ACLU, and Planned Parenthood. We also overwrite the current history entry before navigating away so the original Tengo Derechos URL is removed from the browser's back-stack.",
         ],
       },
       {
@@ -143,7 +143,7 @@ const COPY: Record<
       {
         h: "Salida rápida",
         body: [
-          "Cada página de emergencia tiene un botón de Salida rápida que reemplaza inmediatamente la pestaña actual con /weather, una página neutral. El destino de Salida rápida está marcado como noindex para que no aparezca en los resultados del historial del navegador.",
+          "Cada página de emergencia tiene un botón de Salida rápida que reemplaza inmediatamente la pestaña actual con google.com — el mismo patrón estándar que usan RAINN, la ACLU y Planned Parenthood. También sobrescribimos la entrada actual del historial antes de navegar, para que la URL de Tengo Derechos no quede en el botón 'atrás' del navegador.",
         ],
       },
       {
