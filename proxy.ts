@@ -18,8 +18,36 @@ export const config = {
   ],
 };
 
+// Preference cookie set by the LanguageToggle. Values: "es" | "en".
+// One-year max-age, SameSite=Lax. Read on every root request so we can
+// steer Spanish-preferring visitors to /es on their FIRST landing without
+// getting in the way of anyone who explicitly picked English.
+const LANG_COOKIE = "td_lang";
+
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
+
+  // ---- 0. Spanish-first apex redirect ------------------------------------
+  // Tengo Derechos serves a majority-Spanish audience. The apex `/` route
+  // used to render English content first; we now push new visitors to
+  // `/es` on their first landing so the initial paint is in their
+  // language. English is still fully served at every existing URL. The
+  // LanguageToggle writes `td_lang=en` when a visitor picks English, and
+  // this block honors that cookie so English speakers only get the
+  // redirect on their very first hit. Only redirects the bare apex, only
+  // for GET requests, so nothing mid-flow (POST donations, form submits)
+  // is ever touched.
+  if (path === "/" && req.method === "GET") {
+    const lang = req.cookies.get(LANG_COOKIE)?.value;
+    if (lang !== "en") {
+      const esUrl = req.nextUrl.clone();
+      esUrl.pathname = "/es";
+      // 307 (Temporary) rather than 308 so search engines don't cache
+      // this permanently — leaves room to unwind later without HSTS-
+      // style stickiness.
+      return NextResponse.redirect(esUrl, 307);
+    }
+  }
 
   // ---- 1. Force HTTPS in production --------------------------------------
   // Only redirect when X-Forwarded-Proto is explicitly "http". This header

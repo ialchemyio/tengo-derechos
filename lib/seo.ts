@@ -65,8 +65,12 @@ export const baseMetadata: Metadata = {
     images: [ogImage],
   },
   alternates: {
+    // Spanish-first: apex redirects new visitors to /es. Canonical still
+    // points to `/` so English versions of shared URLs remain the canonical
+    // English page; hreflang below sets Spanish as x-default so undetermined
+    // audiences (bots, indeterminate locale) land on the Spanish version.
     canonical: "/",
-    languages: { en: "/", es: "/es" },
+    languages: { en: "/", es: "/es", "x-default": "/es" },
   },
   // Search-engine ownership verification. Codes come from env so Coolify
   // can paste them in without a redeploy of code. Each is optional and the
@@ -114,7 +118,9 @@ export function pageMetadata({
       languages: {
         en: `${siteUrl}${enPath}`,
         es: `${siteUrl}${esPath}`,
-        "x-default": `${siteUrl}${enPath}`,
+        // Spanish-first: undetermined-locale visitors get pointed at the
+        // Spanish version, matching the apex-redirect behavior.
+        "x-default": `${siteUrl}${esPath}`,
       },
     },
     openGraph: {
