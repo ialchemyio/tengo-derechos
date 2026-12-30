@@ -9,6 +9,8 @@
 
 **NEXT** Before adding `STRIPE_SECRET_KEY`: set up mail (nameservers are Cloudflare, but the MX records still point at Namecheap forwarding), send a test, put the address back in Terms (cancel, refund, contact), Privacy, Security, Accessibility, Methodology, Press, Audio, Team, `lib/seo.ts` and `security.txt`. `git show` of this commit has the old text. Only then set `MONTHLY_OPEN = true`.
 
+**ALSO** Team page: founder section hidden (it was placeholder text) at the owner's request, and the intro no longer says the team and board are named. Restore from `git show` once there is a real bio.
+
 **CONFLICTS** None.
 
 ## 2026-12-30 (later): launch, Next.js 16.5.3, new typeface, cinematic pass

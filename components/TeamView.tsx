@@ -8,19 +8,13 @@ const COPY: Record<
   en: {
     title: "Team & advisors",
     intro:
-      "Tengo Derechos is a small civic-tech project, intentionally. The team is named, the advisory board is named, and our governance is documented so partners know who they are working with.",
+      "Tengo Derechos is a small civic-tech project, intentionally. We are recruiting our advisory board, and our governance is documented here so partners know how decisions are made.",
     sections: [
       {
         h: "Why this exists",
         body: [
           "Mexican and Latino families across the United States face emergencies they should not have to face alone — a knock at the door, a stop on the highway, a hospital visit they can't afford. Most of them carry a phone, but the verified, calm, step-by-step information they need at that moment isn't on the phone with them.",
           "Tengo Derechos is the toolkit that fits in a WhatsApp message. Every guide is bilingual, every step is shareable as a single card with its own QR, every page works offline once saved, and every claim is on a path to attorney verification.",
-        ],
-      },
-      {
-        h: "Founder",
-        body: [
-          "Founder bio (placeholder). Replace with your photo, two paragraphs, and what makes you uniquely positioned to lead this work. A specific origin story converts every grant proposal more reliably than a generic mission statement.",
         ],
       },
       {
@@ -54,19 +48,13 @@ const COPY: Record<
   es: {
     title: "Equipo y asesores",
     intro:
-      "Tengo Derechos es un proyecto pequeño de tecnología cívica, de manera intencional. El equipo está nombrado, el consejo asesor está nombrado, y nuestra gobernanza está documentada para que los aliados sepan con quién están trabajando.",
+      "Tengo Derechos es un proyecto cívico-tecnológico pequeño, a propósito. Estamos reclutando nuestro consejo asesor, y nuestra gobernanza está documentada aquí para que las organizaciones aliadas sepan cómo se toman las decisiones.",
     sections: [
       {
         h: "Por qué existe",
         body: [
           "Las familias mexicanas y latinas en Estados Unidos enfrentan emergencias que no deberían enfrentar solas — un toque en la puerta, una parada en la carretera, una visita al hospital que no pueden pagar. La mayoría carga un teléfono, pero la información verificada, calmada y paso a paso que necesitan en ese momento no está en el teléfono con ellos.",
           "Tengo Derechos es el kit de herramientas que cabe en un mensaje de WhatsApp. Cada guía es bilingüe, cada paso se puede compartir como una tarjeta con su propio código QR, cada página funciona sin conexión una vez guardada, y cada afirmación está en camino a verificación por abogado.",
-        ],
-      },
-      {
-        h: "Fundador",
-        body: [
-          "Biografía del fundador (provisional). Reemplaza con tu foto, dos párrafos y lo que te coloca de forma única para liderar este trabajo. Una historia de origen específica convierte cada propuesta de donación más confiablemente que una declaración de misión genérica.",
         ],
       },
       {
