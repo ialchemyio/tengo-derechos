@@ -144,14 +144,14 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
     opener.current = el;
     scene.current?.open(i, 1);
   };
-  const fan = rooms[0].cards.slice(1, 6);
+  const fan = rooms[0].cards.slice(1, 4); // the same three the 3D ring opens with; more than three can't be read side by side
 
   return (
-    <section ref={track} className="space" style={{ "--walk": walkLength(rooms.length) } as CSSProperties} aria-labelledby="hero-title">
+    <section ref={track} lang={locale} className="space" style={{ "--walk": walkLength(rooms.length) } as CSSProperties} aria-labelledby="hero-title">
       <div ref={stage} className={`space__stage ${ready ? "is-ready" : ""} ${room > -2 ? "is-inside" : ""} ${room >= 0 && !open ? "is-titled" : ""}`}>
         <ul className="space__fan" aria-hidden="true">
           {fan.map((c, i) => (
-            <li key={`${c.room}-${c.n}`} className={c.say ? "is-say" : ""} style={{ "--i": i - 2 } as CSSProperties}>
+            <li key={`${c.room}-${c.n}`} className={c.say ? "is-say" : ""} style={{ "--i": i - 1 } as CSSProperties}>
               <b>{c.n}</b>
               <span>{c.say ? `“${c.say}”` : c.command}</span>
             </li>

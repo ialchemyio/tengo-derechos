@@ -1,5 +1,20 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (still opening): every word on the first screen is readable
+**WHAT** Branch `still-cards`. The still cards (shown while the 3D loads, and always without 3D) are now steps 2, 3 and 4 side by side below the "Esta es tu casa" sign, where the 3D ring stands (`components/space.css`, `components/Space.tsx`). The phone headline is sized to its longest line, and the opening carries `lang={locale}`. The 3D scene is unchanged.
+
+**WHY** Five overlapping cards hid up to 45% of a card's words on desktop and 95% on phones. In English, the headline and the help button ran off the right edge on every phone width from 320 to 430 px.
+
+**VERIFIED** New check in `scripts/check-space.mjs` ("still opening", 7 sizes, both languages): 14 of 14 fail on the old live site, 14 of 14 pass here. Rest of the suite passes; tsc and eslint clean. The smoothness check passed once (p95 16.8 ms), then failed at 33.4 ms with the computer under load; the live site measured the same at that moment. UNVERIFIED: real phones, Safari, Firefox.
+
+**FOUND, NOT FIXED** `/` (English) is sent with `<html lang="es">`, so screen readers use a Spanish voice for the rest of that page.
+
+**STATE** Not merged or pushed; waiting for the owner's yes.
+
+**NEXT** On approval, merge `still-cards` into `main` and push, then rerun the check with `--url=https://tengoderechos.org`.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (plaza): a square around the house, and a way to invite people
 **STATE** Merged to `main` and pushed on the owner's yes. To undo, go back to `21bc8c3`.
 
