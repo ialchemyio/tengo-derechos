@@ -9,9 +9,9 @@
 
 **FOUND, NOT FIXED** `/` (English) is sent with `<html lang="es">`, so screen readers use a Spanish voice for the rest of that page.
 
-**STATE** Not merged or pushed; waiting for the owner's yes.
+**STATE** Merged to `main` and pushed on the owner's yes. To undo, go back to `d959f51`.
 
-**NEXT** On approval, merge `still-cards` into `main` and push, then rerun the check with `--url=https://tengoderechos.org`.
+**NEXT** Set the right page language on `/` and the other English pages, then look at the opening on a real phone.
 
 **CONFLICTS** None.
 
