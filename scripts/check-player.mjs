@@ -1,5 +1,5 @@
 // Drives the read-aloud player in real Chrome on every guide and rights page. Usage: node scripts/check-player.mjs [url] [--shots=dir]
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 
 const args = process.argv.slice(2);
@@ -8,12 +8,19 @@ const shots = args.find((a) => a.startsWith("--shots="))?.slice(8);
 if (shots) mkdirSync(shots, { recursive: true });
 const PAGES = ["emergency/ice-at-door", "emergency/police-stop", "emergency/border-patrol", "emergency/medical", "rights/police", "rights/immigration", "rights/workplace", "rights/housing", "rights/medical"];
 
+let bad = 0;
+
+// iPhones ask for the first two bytes before playing and give up on a server that sends the whole file instead
+const { clips } = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
+const part = await fetch(base + clips.end.es[0].url, { headers: { range: "bytes=0-1", "accept-encoding": "identity" } });
+const size = (await part.arrayBuffer()).byteLength;
+if (part.status !== 206 || size !== 2) { bad++; console.log(`FAIL server ignores part-of-file requests (${part.status}, ${size} bytes): iPhones will not play the audio`); }
+
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   headless: true,
   args: ["--mute-audio"],
 });
-let bad = 0;
 
 async function check(path, wide) {
   const page = await browser.newPage();

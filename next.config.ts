@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // iPhones only play audio from a server that can send part of a file. The host's proxy compresses every
+        // response and drops its length, which breaks that; it leaves alone a response that names its encoding.
+        // File names carry a hash of the words, so they can be kept for good. Checked by scripts/check-player.mjs.
+        source: "/audio/:path*",
+        headers: [
+          { key: "Content-Encoding", value: "identity" },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         // Ensure SW gets correct cache + scope headers
         source: "/sw.js",
         headers: [
