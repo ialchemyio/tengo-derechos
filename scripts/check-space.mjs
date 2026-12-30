@@ -133,6 +133,10 @@ async function firstVisit(w, h) {
   await p.click(".space__room.is-on .btn"); await wait(2000); f.push(await snap(p, `size-${w}x${h}-2`));
   await sheet(f, `proof/sheet-size-${w}x${h}.jpg`, 3, w > h ? 640 : 360); await p.close();
 }
+async function shareImage() {
+  const r = await fetch(url + "/api/og?locale=es").catch(() => null), size = r ? (await r.arrayBuffer().catch(() => new ArrayBuffer(0))).byteLength : 0;
+  say(r?.status === 200 && r.headers.get("content-type") === "image/png" && size > 10_000, "share image is drawn", `${Math.round(size / 1024)} KB`);
+}
 async function smooth() {
   const p = await open(1512, 900, { dpr: 2 });
   await p.waitForSelector(".space__stage.is-ready", { timeout: 20000 }); await wait(800);
@@ -142,7 +146,7 @@ async function smooth() {
 }
 try {
   if (!arg("shots")) await smooth(); // alone, so nothing else is using the GPU
-  await Promise.all([walkThrough("desktop", 1440, 900), walkThrough("phone", 390, 844), ...(arg("shots") ? [] : [still("desktop", 1440, 900, "/es"), still("phone", 390, 844, "/es"), still("desktop-en", 1440, 900, "/"), firstVisit(390, 844), firstVisit(360, 640), firstVisit(1440, 900), firstVisit(844, 390), firstVisit(768, 1024), firstVisit(1100, 760)])]);
+  await Promise.all([walkThrough("desktop", 1440, 900), walkThrough("phone", 390, 844), ...(arg("shots") ? [] : [shareImage(), still("desktop", 1440, 900, "/es"), still("phone", 390, 844, "/es"), still("desktop-en", 1440, 900, "/"), firstVisit(390, 844), firstVisit(360, 640), firstVisit(1440, 900), firstVisit(844, 390), firstVisit(768, 1024), firstVisit(1100, 760)])]);
 } catch (e) { say(false, "check stopped", e.message); }
 await b.close(); server?.kill();
 console.log(failed ? `\n${failed} FAILED` : "\nAll passed. Look at proof/sheet-*.jpg and proof/page-*.jpg. Real phones are still untested.");

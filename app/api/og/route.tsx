@@ -1,6 +1,11 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+// The logo comes from disk: next/og refuses to fetch images from private addresses, which is what our own origin is
+// inside the container.
+const logo = readFile(join(process.cwd(), "public/icons/icon-512.png")).then((b) => `data:image/png;base64,${b.toString("base64")}`);
+
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 
@@ -22,6 +27,7 @@ function clamp(text: string, max: number): string {
 }
 
 export async function GET(req: Request) {
+  const logoSrc = await logo;
   const { searchParams } = new URL(req.url);
   const locale = searchParams.get("locale") === "es" ? "es" : "en";
   const scenario = searchParams.get("scenario") ?? "";
@@ -82,14 +88,13 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            {/* Brand mark fetched as PNG from our own origin.
-                next/og uses satori; <img> is the correct primitive here. */}
+            {/* next/og uses satori; <img> is the correct primitive here. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               width={80}
               height={80}
               alt="Tengo Derechos"
-              src={`${new URL(req.url).origin}/icons/icon-512.png`}
+              src={logoSrc}
             />
             <div
               style={{ fontSize: 32, fontWeight: 800, letterSpacing: -0.5 }}
