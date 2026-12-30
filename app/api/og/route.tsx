@@ -5,6 +5,7 @@ import { ImageResponse } from "next/og";
 // The logo comes from disk: next/og refuses to fetch images from private addresses, which is what our own origin is
 // inside the container.
 const logo = readFile(join(process.cwd(), "public/icons/icon-512.png")).then((b) => `data:image/png;base64,${b.toString("base64")}`);
+const font = readFile(join(process.cwd(), "public/fonts/archivo-narrow-latin-700-normal.woff"));
 
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
@@ -27,7 +28,7 @@ function clamp(text: string, max: number): string {
 }
 
 export async function GET(req: Request) {
-  const logoSrc = await logo;
+  const [logoSrc, display] = await Promise.all([logo, font]);
   const { searchParams } = new URL(req.url);
   const locale = searchParams.get("locale") === "es" ? "es" : "en";
   const scenario = searchParams.get("scenario") ?? "";
@@ -52,17 +53,10 @@ export async function GET(req: Request) {
   );
 
   const stepLabel = locale === "es" ? "Paso" : "Step";
-  const ctaTld = "tengoderechos.org";
 
-  // Color tokens — duplicate the CSS vars here because @vercel/og can't read CSS.
-  const cream = "#fbf7ef";
-  const navy = "#1f2c44";
-  const navyMuted = "#3a4866";
-  const clay = "#b4571f";
-  const clayDeep = "#8a3d11";
-  const danger = "#b9341d";
-
-  const accentColor = step !== null ? danger : clay;
+  // Same world as the home page: the sky before sunrise, and red for the words to say or the step to take.
+  const paper = "#fdf6e9";
+  const long = title.length > 48;
 
   return new ImageResponse(
     (
@@ -73,112 +67,36 @@ export async function GET(req: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background: `linear-gradient(135deg, #fbe6d2 0%, ${cream} 45%, #dde2ec 100%)`,
-          fontFamily: "system-ui, sans-serif",
-          color: navy,
+          padding: "64px 72px",
+          background: step !== null ? "#a42a1c" : "linear-gradient(180deg, #14203c 0%, #3b2f52 45%, #a9543f 82%, #d8724c 100%)",
+          fontFamily: "Archivo Narrow",
+          color: paper,
         }}
       >
-        {/* Top row: brand + step pill */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            {/* next/og uses satori; <img> is the correct primitive here. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              width={80}
-              height={80}
-              alt="Tengo Derechos"
-              src={logoSrc}
-            />
-            <div
-              style={{ fontSize: 32, fontWeight: 800, letterSpacing: -0.5 }}
-            >
-              Tengo Derechos
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 38 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            {/* the artwork has square white corners: show only its rounded tile */}
+            <div style={{ display: "flex", width: 76, height: 76, borderRadius: 15, overflow: "hidden" }}>
+              {/* next/og draws this itself; <img> is the right primitive. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img width={92} height={92} alt="" src={logoSrc} style={{ margin: "-8px" }} />
             </div>
+            Tengo Derechos
           </div>
-          {step !== null ? (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                background: accentColor,
-                color: "white",
-                padding: "10px 22px",
-                borderRadius: 999,
-                fontSize: 26,
-                fontWeight: 800,
-                letterSpacing: 0.5,
-              }}
-            >
-              {stepLabel} {step}
-            </div>
-          ) : null}
+          {step !== null ? <div style={{ display: "flex" }}>{`${stepLabel} ${step}`}</div> : null}
         </div>
-
-        {/* Center: instruction */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 18,
-            maxWidth: 1040,
-          }}
-        >
-          {scenarioLabel && step !== null ? (
-            <div
-              style={{
-                fontSize: 24,
-                fontWeight: 700,
-                color: clayDeep,
-                textTransform: "uppercase",
-                letterSpacing: 1.5,
-              }}
-            >
-              {scenarioLabel}
-            </div>
-          ) : null}
-          <div
-            style={{
-              fontSize: 78,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: -1.5,
-            }}
-          >
-            {title}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {scenarioLabel && step !== null ? <div style={{ fontSize: 40 }}>{scenarioLabel}</div> : null}
+          <div style={{ display: "flex", flexDirection: "column", fontSize: long ? 88 : 108, lineHeight: 0.98, letterSpacing: -1.5 }}>
+            {(titleParam ? [title] : title.split(/(?<=\.) /)).map((line) => <div key={line}>{line}</div>)}
           </div>
         </div>
-
-        {/* Bottom: subtitle + url */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-          }}
-        >
-          <div style={{ fontSize: 26, color: navyMuted, maxWidth: 760 }}>
-            {subtitle}
-          </div>
-          <div
-            style={{
-              fontSize: 22,
-              fontWeight: 700,
-              color: clay,
-              letterSpacing: 1,
-            }}
-          >
-            {ctaTld}
-          </div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 32 }}>
+          <div style={{ maxWidth: 760 }}>{subtitle === scenarioLabel ? fallbackSubtitle : subtitle}</div>
+          <div>tengoderechos.org</div>
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Archivo Narrow", data: display, weight: 700, style: "normal" }] }
   );
 }
