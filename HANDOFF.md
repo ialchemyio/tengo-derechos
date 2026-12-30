@@ -1,5 +1,16 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (last of the day): saved guides refresh on every deploy
+**WHAT** `app/sw.js/route.ts`: the offline cache version now falls back to the build time when `NEXT_PUBLIC_BUILD_ID` is missing or "local" (the Dockerfile default, which is what production was using). The guide pages below are live too (`5ea95cc`).
+
+**WHY** Guides are served from the visitor's saved copy first. With a version that never changed, a corrected guide might never reach returning visitors.
+
+**VERIFIED** Two builds with the id set to "local" gave two different versions; tsc, eslint, 63 home checks.
+
+**OPEN (owner)** Cloudflare injects its Web Analytics script (`static.cloudflareinsights.com`) into live pages, while the cookie notice, Privacy, Terms and Press pages say there is no analytics. Turn it off in the Cloudflare dashboard, then confirm the script is gone using a browser user agent (plain curl doesn't show it).
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (later still): guide pages match the home page
 **WHAT** On branch `guide-images`. The four emergency guides open with the same picture and wall color as the tile that leads to them; `/emergency` uses the same four tiles as the home page. Shared pieces: `components/GuideTiles.tsx`, `components/Photo.tsx`, `components/photos.css`. `ScenarioCard` removed (nothing used it any more). The AI-picture note is on all of these pages. Version 0.1.1, so returning visitors' offline copy refreshes even on a same-day deploy.
 
