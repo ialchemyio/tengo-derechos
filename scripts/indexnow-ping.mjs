@@ -17,9 +17,6 @@
 // Wired into the deploy pipeline so every Coolify deploy re-pings.
 // Safe to run repeatedly; engines rate-limit + dedupe on their end.
 
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://tengoderechos.org";
 const KEY = process.env.INDEXNOW_KEY;
 
@@ -55,13 +52,13 @@ const STATIC_PATHS = [
   "/resources",
   "/es/resources",
   "/about",
-  "/methodology",
-  "/privacy",
-  "/accessibility",
-  "/security",
-  "/team",
+  "/about/methodology",
+  "/about/privacy",
+  "/about/accessibility",
+  "/about/security",
+  "/about/team",
   "/press",
-  "/open-source",
+  "/about/open-source",
   "/impact",
   "/donate",
   "/es/donate",
