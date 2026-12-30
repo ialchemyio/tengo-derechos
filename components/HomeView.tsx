@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, Car, DoorClosed, Heart, ShieldAlert, Stethoscope, Volume2 } from "lucide-react";
+import { ArrowRight, Heart, Volume2 } from "lucide-react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { TrustBanner } from "./TrustBanner";
@@ -13,7 +13,13 @@ import { buildRooms } from "@/lib/space";
 import { dict, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 
-const ICONS = { "ice-at-door": DoorClosed, "police-stop": Car, "border-patrol": ShieldAlert, medical: Stethoscope } as const;
+/** AI-made illustrations in public/photos, two widths each. Decorative: the words beside them carry the meaning. */
+function Photo({ name, sizes, widths = [560, 1000] }: { name: string; sizes: string; widths?: number[] }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; nothing for the optimizer to do
+    <img src={`/photos/${name}-${widths[0]}.webp`} srcSet={widths.map((w) => `/photos/${name}-${w}.webp ${w}w`).join(", ")} sizes={sizes} alt="" loading="lazy" decoding="async" />
+  );
+}
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = dict[locale];
@@ -48,11 +54,9 @@ export function HomeView({ locale }: { locale: Locale }) {
             </Link>
           </div>
           <div className="rooms">
-            {rooms.map((r) => {
-              const Icon = ICONS[r.slug as keyof typeof ICONS];
-              return (
+            {rooms.map((r) => (
                 <Link key={r.slug} href={r.href} style={{ "--wall": r.wall, "--ink": r.ink } as CSSProperties}>
-                  <Icon size={44} strokeWidth={1.5} aria-hidden />
+                  <Photo name={r.slug} sizes="(max-width: 960px) 50vw, 25vw" />
                   <div>
                     <h3>{r.name}</h3>
                     <p className="mt-3 flex items-center gap-2">
@@ -62,24 +66,23 @@ export function HomeView({ locale }: { locale: Locale }) {
                     </p>
                   </div>
                 </Link>
-              );
-            })}
+            ))}
           </div>
         </section>
 
         <section className="mx-auto grid max-w-[1288px] gap-x-16 gap-y-10 px-5 py-16 sm:px-6 sm:py-24 md:grid-cols-[1.1fr_1fr]">
-          <div>
+          <div className="flex flex-col">
             <h2 className="font-display text-5xl font-extrabold leading-[.96] text-[var(--accent)] sm:text-6xl">
               {es ? "Encuentra a alguien que te ayude" : "Find someone who can help"}
             </h2>
-            <ul className="mt-8 border-t border-[var(--hairline)]">
+            <ul className="mt-8 flex grow flex-col border-t border-[var(--hairline)]">
               {[
                 { href: "/lawyers", title: t.findLawyer, sub: es ? "Ayuda legal en tu estado" : "Legal help in your state" },
                 { href: "/resources", title: t.resources, sub: es ? "Organizaciones y clínicas" : "Organizations and clinics" },
                 { href: "/rights", title: t.rights, sub: es ? "Policía, trabajo, vivienda y salud" : "Police, work, housing and health" },
               ].map((x) => (
-                <li key={x.href} className="border-b border-[var(--hairline)]">
-                  <Link href={p(x.href)} className="group flex items-center justify-between gap-6 py-5">
+                <li key={x.href} className="flex grow flex-col border-b border-[var(--hairline)]">
+                  <Link href={p(x.href)} className="group flex grow items-center justify-between gap-6 py-5">
                     <span>
                       <span className="font-display block text-3xl font-extrabold leading-tight text-[var(--accent)] group-hover:text-[var(--brand-deep)]">{x.title}</span>
                       <span className="text-[var(--muted)]">{x.sub}</span>
@@ -90,8 +93,9 @@ export function HomeView({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col justify-between gap-10 bg-[var(--accent)] p-7 text-[#fdf6e9] sm:p-10">
-            <div>
+          <div className="plan flex flex-col gap-8 bg-[var(--accent)] text-[#fdf6e9]">
+            <Photo name="family-plan" sizes="(max-width: 768px) 100vw, 600px" widths={[800, 1400]} />
+            <div className="px-7 sm:px-10">
               <h2 className="font-display text-5xl font-extrabold leading-[.96] sm:text-6xl">
                 {es ? "Prepárense antes de que pase algo" : "Get ready before anything happens"}
               </h2>
@@ -101,7 +105,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                   : "Write down who to call and who looks after the children. Then print it and keep it at home."}
               </p>
             </div>
-            <Link href={p("/prepare")} className="btn self-start bg-[#fdf6e9] text-[var(--accent)] hover:bg-[#f3d9b8]">
+            <Link href={p("/prepare")} className="btn mx-7 mb-7 mt-auto self-start sm:mx-10 sm:mb-10 bg-[#fdf6e9] text-[var(--accent)] hover:bg-[#f3d9b8]">
               {es ? "Haz un plan familiar" : "Make a family plan"}
             </Link>
           </div>
@@ -128,6 +132,9 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
           <TrustBanner locale={locale} />
           <OfflineNotice locale={locale} />
+          <p className="text-sm text-[var(--muted)]">
+            {es ? "Las imágenes son ilustraciones hechas con IA. No muestran a personas reales." : "The pictures are illustrations made with AI. They do not show real people."}
+          </p>
         </div>
       </main>
       <SiteFooter locale={locale} />

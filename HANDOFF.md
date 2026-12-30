@@ -1,5 +1,16 @@
 # Handoff (newest on top)
 
+## 2026-12-30: photographs on the home page
+**WHAT** Five AI-made pictures in `public/photos/` (two widths each, WebP), placed by `Photo` in `components/HomeView.tsx`: one per guide tile and one on the family plan box. Styles in `components/space.css` (`.rooms img`, `.plan img`). Tile icons removed. A line above the footer says the pictures are AI illustrations and show no real people. The lawyer page fix (`88461d5`) is also live.
+
+**WHY** Owner asked for images to bring the site to life. People appear only from behind or as hands, so no invented face stands in for a real family.
+
+**HOW** Nano Banana Pro on the Higgsfield website with Unlimited on, one at a time; 0 credits spent. The connector and CLI charge credits instead.
+
+**NEXT** Look at the tiles on a real phone.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (last): mailbox addresses taken off the site
 **WHAT** Removed every @tengoderechos.org address, the reply times that depended on them, and `public/.well-known/security.txt`. Pages now say a contact address is coming. Monthly gifts are closed in the form and in `/api/donations/checkout` by `MONTHLY_OPEN` in `lib/donations.ts`.
 

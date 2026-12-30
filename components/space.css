@@ -171,12 +171,17 @@
 
 /* ---------- under the walk ---------- */
 .rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.rooms a { --ink: #fff3e2; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 380px; padding: 28px 26px; background: var(--wall); color: var(--ink); transition: padding .5s cubic-bezier(.16, 1, .3, 1); }
+.rooms a { --ink: #fff3e2; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(460px, 44vw, 680px); padding: 28px 26px; background: var(--wall); color: var(--ink); transition: padding .5s cubic-bezier(.16, 1, .3, 1); }
+/* the picture melts into the wall's own colour, so the words always stand on solid paint */
+.rooms img { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 82%; object-fit: cover; transition: scale 1.2s cubic-bezier(.16, 1, .3, 1); }
+.rooms a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--wall) 34%, color-mix(in srgb, var(--wall) 62%, transparent) 48%, transparent 74%); }
+.rooms a:hover img { scale: 1.05; }
+.plan img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .rooms a:hover { padding-bottom: 44px; }
 .rooms h3 { font-size: clamp(2.1rem, 3.7vw, 3.7rem); font-weight: 800; font-stretch: 75%; line-height: .96; text-wrap: balance; }
 .rooms p { font-weight: 600; }
 .rooms svg { transition: translate .4s cubic-bezier(.16, 1, .3, 1); }
 .rooms a:hover svg:last-child { translate: 8px 0; }
-@media (max-width: 960px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rooms a { min-height: 230px; padding: 20px 16px; } }
+@media (max-width: 960px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rooms a { min-height: 330px; padding: 20px 16px; } }
 
 @media (prefers-reduced-motion: reduce) { .space *, .rooms * { transition: none !important; animation: none !important; } }
