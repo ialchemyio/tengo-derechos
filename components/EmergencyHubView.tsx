@@ -6,7 +6,7 @@ import { PhotoNote } from "./Photo";
 import { TrustBanner } from "./TrustBanner";
 import { dict, type Locale } from "@/lib/i18n";
 import { guides } from "@/lib/content";
-import { getStepClip } from "@/lib/audio";
+import { getNarratedStep } from "@/lib/audio";
 import { buildRooms } from "@/lib/space";
 
 export function EmergencyHubView({ locale }: { locale: Locale }) {
@@ -16,7 +16,7 @@ export function EmergencyHubView({ locale }: { locale: Locale }) {
     guides,
     { "ice-at-door": t.iceAtDoor, "police-stop": t.policeStop, "border-patrol": t.borderPatrol, medical: t.medical },
     locale,
-    getStepClip,
+    getNarratedStep,
   );
   const about: Record<string, string> = locale === "es"
     ? {

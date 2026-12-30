@@ -2,9 +2,11 @@ import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { TrustBanner } from "./TrustBanner";
+import { ReadAloud } from "./ReadAloud";
 import { SourcesList } from "./SourcesList";
 import { ReviewBadge } from "./ReviewBadge";
 import { dict, type Locale } from "@/lib/i18n";
+import { getNarration } from "@/lib/audio";
 import type { RightsTopic } from "@/lib/rights";
 import { getEffectiveReview } from "@/lib/attestations";
 import { articleJsonLd, breadcrumbJsonLd, siteUrl } from "@/lib/seo";
@@ -59,9 +61,12 @@ export async function RightsTopicView({
           <ReviewBadge reviewed={review.reviewed} locale={locale} />
         </div>
         <p className="mt-2 text-zinc-700">{topic.intro[locale]}</p>
+        <div className="mt-5">
+          <ReadAloud clips={getNarration("rights", topic.slug, topic.bullets[locale].length, locale)} locale={locale} anchor="punto" />
+        </div>
         <ul className="mt-6 list-inside list-disc space-y-2 rounded-2xl bg-white p-5 text-zinc-800 ring-1 ring-zinc-200">
           {topic.bullets[locale].map((b, i) => (
-            <li key={i}>{b}</li>
+            <li key={i} id={`punto-${i + 1}`} className="scroll-mt-24 rounded-md transition-shadow">{b}</li>
           ))}
         </ul>
         <div className="mt-8">

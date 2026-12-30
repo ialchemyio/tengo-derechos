@@ -8,7 +8,9 @@ import { pick } from "@/lib/content";
 import { getEffectiveReview } from "@/lib/attestations";
 import { howToJsonLd, breadcrumbJsonLd, speakableJsonLd, siteUrl } from "@/lib/seo";
 import { PAINT } from "@/lib/space";
+import { getNarration } from "@/lib/audio";
 import { Photo, PhotoNote } from "./Photo";
+import { ReadAloud } from "./ReadAloud";
 import { StepFlow } from "./StepFlow";
 import { TrustBanner } from "./TrustBanner";
 import { SourcesList } from "./SourcesList";
@@ -81,7 +83,8 @@ export async function EmergencyGuideView({
       </div>
 
       <div className="mx-auto max-w-3xl px-4 py-6">
-        <div className="mb-5 flex justify-end no-print">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 no-print">
+          <ReadAloud clips={getNarration("guide", guide.slug, guide.steps.length, locale)} locale={locale} anchor="paso" />
           <ShareWhatsAppButton url={pageUrl} locale={locale} size="sm" />
         </div>
 

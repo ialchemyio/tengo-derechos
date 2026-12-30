@@ -3,7 +3,7 @@ import { SiteFooter } from "./SiteFooter";
 import { type Locale } from "@/lib/i18n";
 import { guides } from "@/lib/content";
 import { rightsTopics } from "@/lib/rights";
-import { audioManifest } from "@/lib/audio";
+import { allClips } from "@/lib/audio";
 import { reviewers } from "@/lib/reviewers";
 import { seedResources } from "@/lib/resources";
 import {
@@ -100,14 +100,8 @@ export async function ImpactView({ locale }: { locale: Locale }) {
 
   const totalReviewable = guides.length + rightsTopics.length;
   const verifiedReviewers = reviewers.filter((r) => r.verified).length;
-  const audioClips = Object.values(audioManifest.steps).reduce(
-    (acc, e) => acc + (e?.en ? 1 : 0) + (e?.es ? 1 : 0),
-    0
-  );
-  const audioBytes = Object.values(audioManifest.steps).reduce(
-    (acc, e) => acc + (e?.en?.bytes ?? 0) + (e?.es?.bytes ?? 0),
-    0
-  );
+  const audioClips = allClips().length;
+  const audioBytes = allClips().reduce((n, c) => n + c.bytes, 0);
   const sourceLinkCount =
     guides.reduce((a, g) => a + (g.sourceLinks?.length ?? 0), 0) +
     rightsTopics.reduce((a, t) => a + (t.sourceLinks?.length ?? 0), 0);

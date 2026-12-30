@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
+import { playAlone } from "@/lib/player";
 
 type Props = {
   src?: string | null;
@@ -22,6 +23,7 @@ export function AudioButton({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -41,23 +43,21 @@ export function AudioButton({
     if (!a) {
       a = new Audio(src!);
       a.preload = "metadata";
-      a.addEventListener("ended", () => {
-        setPlaying(false);
-        setProgress(1);
-      });
+      a.addEventListener("play", () => setPlaying(true));
+      a.addEventListener("pause", () => setPlaying(false));
+      a.addEventListener("error", () => { setFailed(true); setPlaying(false); });
+      a.addEventListener("ended", () => setProgress(1));
       a.addEventListener("timeupdate", () => {
         if (a!.duration > 0) setProgress(a!.currentTime / a!.duration);
       });
       audioRef.current = a;
     }
     if (a.paused) {
-      // Stop any other Tengo Derechos audio buttons that might be playing.
-      a.play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+      if (a.error) a.load();
+      setFailed(false);
+      playAlone(a);
     } else {
       a.pause();
-      setPlaying(false);
     }
   }
 
@@ -80,7 +80,7 @@ export function AudioButton({
         onClick={toggle}
         aria-label={ariaLabel}
         aria-pressed={playing}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-medium text-[var(--brand-deep)] ring-1 ring-[var(--brand)]/25 hover:bg-[var(--brand-soft)]"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-soft)] min-h-11 px-4 py-1 text-sm font-medium text-[var(--brand-deep)] ring-1 ring-[var(--brand)]/25 hover:bg-white"
       >
         {playing ? (
           <Pause className="h-3.5 w-3.5" aria-hidden />
@@ -108,6 +108,11 @@ export function AudioButton({
       <span className="sr-only" aria-live="polite">
         {playing ? (locale === "es" ? "Reproduciendo" : "Playing") : ""}
       </span>
+      {failed ? (
+        <span role="alert" className="text-xs font-semibold text-[var(--danger)]">
+          {locale === "es" ? "No se pudo cargar el audio. Revisa tu conexión." : "The audio did not load. Check your connection."}
+        </span>
+      ) : null}
       {transcript ? (
         <details className="text-xs text-zinc-700">
           <summary className="cursor-pointer hover:text-zinc-900">

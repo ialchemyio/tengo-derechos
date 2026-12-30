@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Volume2 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { SpaceRoom } from "@/lib/space";
-import { hasAudioForGuide } from "@/lib/audio";
+import { getNarratedStep } from "@/lib/audio";
 import { Photo } from "./Photo";
 
 /** The four guides as painted walls with a picture. `about` adds a line under each name on larger screens. */
@@ -18,7 +18,7 @@ export function GuideTiles({ rooms, locale, about, as: Name = "h3" }: { rooms: S
             {about ? <p className="mt-3 max-sm:sr-only">{about[r.slug]}</p> : null}
             <p className="mt-3 flex items-center gap-2">
               {r.cards.length} {locale === "es" ? "pasos" : "steps"}
-              {hasAudioForGuide(r.slug, locale) ? <><span aria-hidden>·</span><Volume2 className="shrink-0" size={18} aria-hidden /><span className="max-sm:sr-only">Audio</span></> : null}
+              {getNarratedStep(r.slug, 0, locale) ? <><span aria-hidden>·</span><Volume2 className="shrink-0" size={18} aria-hidden /><span className="max-sm:sr-only">Audio</span></> : null}
               <ArrowRight className="ml-auto shrink-0" size={24} aria-hidden />
             </p>
           </div>

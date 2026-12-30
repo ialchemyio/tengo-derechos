@@ -38,8 +38,8 @@ const COPY: Record<
       {
         h: "Known limitations",
         body: [
-          "Our audio recordings are currently text-to-speech (Apple Samantha + Paulina) and not yet human-recorded. Pronunciation is generally accurate but not perfect for legal terminology in either language. We are recruiting human voice actors and will update this section when human-reviewed clips ship.",
-          "Captions for full-guide narration: not yet shipped. Per-step transcripts are exposed via a 'show transcript' disclosure under each clip.",
+          "Our recordings use a computer-made (AI) voice. Speech recognition checks each one against the page, but no attorney has listened to them yet, and some legal terms may sound slightly off.",
+          "While a guide is read aloud, the step being read is outlined on the page, where its words are shown. Word-by-word captions: not yet shipped.",
           "Resource directory submit form has not yet been audited with a screen-reader user. We are scheduling that audit and will publish results.",
         ],
       },
@@ -96,8 +96,8 @@ const COPY: Record<
       {
         h: "Limitaciones conocidas",
         body: [
-          "Nuestras grabaciones de audio son actualmente texto a voz (Apple Samantha + Paulina) y aún no están grabadas por personas. La pronunciación es generalmente correcta pero no perfecta para terminología legal en ninguno de los dos idiomas. Estamos reclutando actores de voz humanos y actualizaremos esta sección cuando publiquemos las grabaciones revisadas por humanos.",
-          "Subtítulos para narración completa de guías: aún no publicados. Las transcripciones por paso se exponen mediante una opción «ver texto» debajo de cada audio.",
+          "Nuestras grabaciones usan una voz hecha por computadora (IA). Un programa de reconocimiento de voz compara cada una con la página, pero ningún abogado las ha escuchado todavía, y algunos términos legales pueden sonar un poco raros.",
+          "Mientras se lee una guía en voz alta, el paso que suena queda marcado en la página, donde están sus palabras. Subtítulos palabra por palabra: aún no publicados.",
           "El formulario de propuesta de recursos aún no se ha auditado con una persona usuaria de lector de pantalla. Estamos programando esa auditoría y publicaremos los resultados.",
         ],
       },

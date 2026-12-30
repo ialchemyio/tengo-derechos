@@ -55,9 +55,9 @@ const COPY: Record<
       {
         h: "Audio production",
         body: [
-          "Audio recordings of every 'what you may say' phrase ship in both English and Spanish. Phase 8 ships TTS as a starting point (Apple Samantha + Paulina) so families have a working pronunciation guide today.",
-          "We are actively recruiting human voice actors and a clinical pronunciation reviewer. The audioReviewed flag is set true only after a licensed attorney has listened to BOTH the English and Spanish clips and confirmed they match the verified text.",
-          "All clips are mono, 64 kbps MP3, normalized to about -16 LUFS, no music bed.",
+          "Every emergency guide and rights topic is read aloud in full in English and Spanish, and each 'what you may say' phrase has its own recording. The voices are computer-made (AI), designed for this site; they are not copies of any person.",
+          "Speech recognition transcribes each recording, and it ships only if the transcript matches the page, including every negation. The audioReviewed flag is set true only after a licensed attorney has listened to BOTH the English and Spanish recordings; none has yet.",
+          "All clips are mono, 48 kbps MP3, normalized to about -17 LUFS, no music bed.",
         ],
       },
       {
@@ -133,9 +133,9 @@ const COPY: Record<
       {
         h: "Producción de audio",
         body: [
-          "Las grabaciones de cada frase «qué puedes decir» se publican en inglés y en español. La Fase 8 publica TTS como punto de partida (Apple Samantha + Paulina) para que las familias tengan una guía de pronunciación útil hoy.",
-          "Estamos reclutando activamente actores de voz humanos y un revisor clínico de pronunciación. La bandera audioReviewed se pone en true solo después de que un abogado con licencia haya escuchado AMBAS grabaciones (inglés y español) y confirme que coinciden con el texto verificado.",
-          "Todas las grabaciones son mono, 64 kbps MP3, normalizadas alrededor de -16 LUFS, sin pista musical.",
+          "Cada guía de emergencia y cada tema de derechos se lee completo en voz alta, en español y en inglés, y cada frase «qué puedes decir» tiene su propia grabación. Las voces son hechas por computadora (IA), diseñadas para este sitio; no son copia de ninguna persona.",
+          "Un programa de reconocimiento de voz transcribe cada grabación, y solo se publica si la transcripción coincide con la página, incluida cada negación. La bandera audioReviewed se pone en true solo después de que un abogado con licencia haya escuchado AMBAS grabaciones (español e inglés); ninguno lo ha hecho todavía.",
+          "Todas las grabaciones son mono, 48 kbps MP3, normalizadas alrededor de -17 LUFS, sin pista musical.",
         ],
       },
       {

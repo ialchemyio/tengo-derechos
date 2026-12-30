@@ -1,75 +1,71 @@
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import type { Locale } from "@/lib/i18n";
-import { audioManifest } from "@/lib/audio";
+import { allClips } from "@/lib/audio";
 
 const copy = {
   en: {
-    title: "About the audio recordings",
+    title: "About the audio",
     intro:
-      "Every 'what you may say' phrase in our emergency guides has a short audio recording in English and Spanish. You can play it from the green Listen button next to each phrase.",
+      "Every emergency guide and every rights page can be read to you, start to finish, in English or Spanish. Press “Listen to it all” at the top of the page. In the guides, the words you may say to an officer also have their own Listen button.",
     sections: [
       {
-        h: "Who recorded these",
+        h: "Whose voice is it?",
         body: [
-          "Phase 8 ships text-to-speech recordings as a starting point so families have a working pronunciation guide today, generated from Apple's Samantha (English) and Paulina (Mexican Spanish) voices.",
-          "We are actively seeking volunteer voice actors and partner attorneys to replace these with human-recorded versions reviewed by licensed counsel before being marked verified.",
+          "It is a computer-made (AI) voice. No person recorded it, and it is not a copy of anyone's voice. We designed one for English and one for Spanish, to sound calm and unhurried.",
+          "Sound never starts by itself. It plays only when you press the button, and only one recording plays at a time.",
         ],
       },
       {
-        h: "How accuracy is checked",
+        h: "How is it checked?",
         body: [
-          "Each guide carries an `audioReviewed` flag. It is only set to true after a licensed attorney has listened to BOTH the English and Spanish clips and confirmed they match the verified text.",
-          "If `reviewed` is true but `audioReviewed` is not, the listen button still works, but the surrounding TrustBanner will note that the audio is pending review.",
+          "A second computer program listens to each recording and writes down what it hears. We publish the recording only if that matches the words on the page, including every “no” and “never”.",
+          "No attorney has listened to the recordings yet. If the audio and the page ever differ, trust the page.",
         ],
       },
       {
-        h: "How to suggest a correction",
+        h: "Does it work without a connection?",
+        body: [
+          "Not yet. The written guides are saved on your phone, but the audio needs a connection.",
+        ],
+      },
+      {
+        h: "Heard a mistake?",
         body: [
           "We do not have an address for audio corrections yet. It will be listed here as soon as it works.",
-          "Spanish recordings should sound natural for Mexican / Latino families. We are not trying to imitate any single regional accent.",
-        ],
-      },
-      {
-        h: "How to download for offline use",
-        body: [
-          "Phase 6's PWA caches the website. Audio clips are NOT included by default to keep the cache small.",
-          "Site administrators can enable offline audio by setting the env var NEXT_PUBLIC_PWA_AUDIO=1 at deploy time. The next build will add all audio URLs to the precache.",
         ],
       },
     ],
   },
   es: {
-    title: "Sobre las grabaciones de audio",
+    title: "Sobre el audio",
     intro:
-      "Cada frase «qué puedes decir» en nuestras guías tiene una grabación corta en inglés y español. Puedes reproducirla con el botón verde Escuchar al lado de cada frase.",
+      "Cada guía de emergencia y cada página de derechos se puede escuchar completa, en español o en inglés. Toca «Escuchar todo» al principio de la página. En las guías, las palabras que puedes decirle a un agente también tienen su propio botón de Escuchar.",
     sections: [
       {
-        h: "Quién las grabó",
+        h: "¿De quién es la voz?",
         body: [
-          "La fase 8 publica grabaciones de texto a voz como punto de partida para que las familias tengan hoy una guía de pronunciación útil, generadas con las voces de Apple Samantha (inglés) y Paulina (español de México).",
-          "Estamos buscando voluntarios y abogados aliados para reemplazarlas por versiones grabadas por personas y revisadas por un abogado con licencia antes de marcarlas como verificadas.",
+          "Es una voz hecha por computadora (inteligencia artificial). Ninguna persona la grabó y no es copia de la voz de nadie. Diseñamos una para español y otra para inglés, para que suenen tranquilas y sin prisa.",
+          "El audio nunca empieza solo. Suena únicamente cuando tocas el botón, y solo una grabación a la vez.",
         ],
       },
       {
-        h: "Cómo se verifica la precisión",
+        h: "¿Cómo se revisa?",
         body: [
-          "Cada guía tiene una bandera `audioReviewed`. Solo se pone en true después de que un abogado con licencia escucha AMBAS grabaciones (inglés y español) y confirma que coinciden con el texto verificado.",
-          "Si `reviewed` es true pero `audioReviewed` no, el botón Escuchar funciona, pero el TrustBanner notará que el audio aún está en revisión.",
+          "Otro programa escucha cada grabación y escribe lo que oye. Solo publicamos la grabación si coincide con las palabras de la página, incluido cada «no» y cada «nunca».",
+          "Ningún abogado ha escuchado las grabaciones todavía. Si el audio y la página no coinciden, confía en la página.",
         ],
       },
       {
-        h: "Cómo sugerir una corrección",
+        h: "¿Funciona sin conexión?",
+        body: [
+          "Todavía no. Las guías escritas se guardan en tu teléfono, pero el audio necesita conexión.",
+        ],
+      },
+      {
+        h: "¿Oíste un error?",
         body: [
           "Todavía no tenemos una dirección para correcciones de audio. La publicaremos aquí en cuanto funcione.",
-          "Las grabaciones en español deben sonar naturales para familias mexicanas y latinas. No intentamos imitar un acento regional específico.",
-        ],
-      },
-      {
-        h: "Cómo descargar para uso sin conexión",
-        body: [
-          "El PWA de la fase 6 guarda el sitio. Las grabaciones de audio NO se incluyen por defecto para que la caché siga siendo pequeña.",
-          "Los administradores pueden activar el audio sin conexión poniendo la variable NEXT_PUBLIC_PWA_AUDIO=1 al hacer deploy. El siguiente build agregará todas las URLs de audio a la pre-caché.",
         ],
       },
     ],
@@ -78,12 +74,8 @@ const copy = {
 
 export function AboutAudioView({ locale }: { locale: Locale }) {
   const c = copy[locale];
-  const totalBytes = Object.values(audioManifest.steps).reduce(
-    (acc, e) => acc + (e?.en?.bytes || 0) + (e?.es?.bytes || 0),
-    0
-  );
-  const clipCount =
-    Object.keys(audioManifest.steps).length * 2;
+  const clips = allClips();
+  const minutes = Math.round(clips.reduce((n, a) => n + a.durationMs, 0) / 60000);
   return (
     <>
       <SiteHeader locale={locale} />
@@ -93,10 +85,8 @@ export function AboutAudioView({ locale }: { locale: Locale }) {
         </h1>
         <p className="mt-2 text-zinc-700">{c.intro}</p>
 
-        <p className="mt-3 text-xs text-zinc-500">
-          {locale === "es"
-            ? `Clips disponibles: ${clipCount} · Tamaño total: ${(totalBytes / 1024).toFixed(0)} KB · Fuente: ${audioManifest.source}`
-            : `Clips available: ${clipCount} · Total size: ${(totalBytes / 1024).toFixed(0)} KB · Source: ${audioManifest.source}`}
+        <p className="mt-3 text-sm text-zinc-600">
+          {locale === "es" ? `${clips.length} grabaciones · ${minutes} minutos en total` : `${clips.length} recordings · ${minutes} minutes in all`}
         </p>
 
         {c.sections.map((s) => (

@@ -9,7 +9,7 @@ import { Space } from "./Space";
 import { GuideTiles } from "./GuideTiles";
 import { Photo, PhotoNote } from "./Photo";
 import { guides } from "@/lib/content";
-import { getStepClip } from "@/lib/audio";
+import { getNarratedStep } from "@/lib/audio";
 import { buildRooms } from "@/lib/space";
 import { dict, type Locale } from "@/lib/i18n";
 
@@ -21,7 +21,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     guides,
     { "ice-at-door": t.iceAtDoor, "police-stop": t.policeStop, "border-patrol": t.borderPatrol, medical: t.medical },
     locale,
-    getStepClip,
+    getNarratedStep,
   );
 
   return (

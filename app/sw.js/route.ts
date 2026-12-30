@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import pkg from "@/package.json" with { type: "json" };
-import { allClipUrls, isAudioPwaCachingEnabled } from "@/lib/audio";
+import { allClips, isAudioPwaCachingEnabled } from "@/lib/audio";
 
 export const dynamic = "force-static";
 
@@ -35,7 +35,7 @@ const STATIC_ASSETS = [
 ];
 
 const PRECACHE_ASSETS = isAudioPwaCachingEnabled()
-  ? [...STATIC_ASSETS, ...allClipUrls()]
+  ? [...STATIC_ASSETS, ...allClips().map((c) => c.url)]
   : STATIC_ASSETS;
 
 // Must change on every build: guides are served from the visitor's saved copy, so an
@@ -151,13 +151,14 @@ self.addEventListener("fetch", (event) => {
           cached ||
           fetch(request)
             .then((res) => {
-              if (res.ok) {
+              // audio arrives in pieces (206), which the cache refuses to store
+              if (res.status === 200) {
                 const copy = res.clone();
                 caches.open(RUNTIME_CACHE).then((c) => c.put(request, copy));
               }
               return res;
             })
-            .catch(() => caches.match(offlineHtmlRequest(request)))
+            .catch(() => url.pathname.startsWith("/audio/") ? Response.error() : caches.match(offlineHtmlRequest(request)))
       )
     );
     return;

@@ -20,7 +20,8 @@ export function StepFlow({
       {steps.map((step, i) => (
         <li
           key={i}
-          className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200"
+          id={`paso-${i + 1}`}
+          className="scroll-mt-24 transition-shadow rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200"
         >
           <div className="flex items-start gap-4">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--wall)] text-base font-bold text-[var(--ink)] print:text-black print:ring-1 print:ring-black">
