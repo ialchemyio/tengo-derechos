@@ -46,13 +46,6 @@ const nextConfig: NextConfig = {
           { key: "Service-Worker-Allowed", value: "/" },
         ],
       },
-      {
-        source: "/.well-known/security.txt",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=86400" },
-          { key: "Content-Type", value: "text/plain; charset=utf-8" },
-        ],
-      },
     ];
   },
 };

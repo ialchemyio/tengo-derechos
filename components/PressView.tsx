@@ -21,7 +21,7 @@ const COPY: Record<
             "Coverage: ICE-at-door, police traffic stops, Border Patrol encounters, medical care without insurance, plus rights topics on workplace and housing.",
             "Verification: every guide carries machine-readable review metadata; attorney sign-offs are bound to a content version with HMAC and auto-invalidate when content changes.",
             "Distribution: WhatsApp-first deep links, per-step shareable rights cards with their own OG previews and QR codes, full offline PWA, AI-crawler opt-in for ChatGPT / Claude / Perplexity / Google AI Overviews.",
-            "Donations: Stripe Checkout (one-time + monthly). 501(c)(3) status pending.",
+            "Donations: not open yet; they will run through Stripe Checkout. 501(c)(3) status pending.",
             "Audio: real MP3 narration of every 'what you may say' phrase, in both languages.",
             "Open source: under preparation.",
             "Privacy: no analytics, no third-party trackers, no advertising.",
@@ -54,7 +54,7 @@ const COPY: Record<
       {
         h: "Press contact",
         body: [
-          "press@tengoderechos.org · response within 24 hours.",
+          "We do not have a press address yet. It will be listed here as soon as it works.",
           "We can provide: founder interview availability, on-the-record quotes about the methodology, screenshots, video demo, partner contacts (when partners are signed).",
         ],
       },
@@ -83,7 +83,7 @@ const COPY: Record<
             "Cobertura: ICE en la puerta, parada de tránsito, encuentro con Patrulla Fronteriza, ayuda médica sin seguro, más temas de derechos laborales y de vivienda.",
             "Verificación: cada guía lleva metadatos legibles por máquina; las firmas de abogados están ligadas a la versión del contenido con HMAC y se invalidan automáticamente cuando el contenido cambia.",
             "Distribución: enlaces directos WhatsApp-first, tarjetas de derechos compartibles por paso con sus propias vistas previas OG y códigos QR, PWA completa sin conexión, opt-in para rastreadores de IA (ChatGPT, Claude, Perplexity, Google AI Overviews).",
-            "Donaciones: Stripe Checkout (única + mensual). Estatus 501(c)(3) en trámite.",
+            "Donaciones: todavía no están abiertas; se harán por Stripe Checkout. Estatus 501(c)(3) en trámite.",
             "Audio: narración real en MP3 de cada frase «qué puedes decir», en ambos idiomas.",
             "Código abierto: en preparación.",
             "Privacidad: sin analytics, sin rastreadores de terceros, sin publicidad.",
@@ -116,7 +116,7 @@ const COPY: Record<
       {
         h: "Contacto de prensa",
         body: [
-          "press@tengoderechos.org · respuesta en 24 horas.",
+          "Todavía no tenemos una dirección de prensa. La publicaremos aquí en cuanto funcione.",
           "Podemos ofrecer: disponibilidad de entrevista con el fundador, citas en el récord sobre la metodología, capturas de pantalla, demo en video, contactos de aliados (cuando los aliados estén firmados).",
         ],
       },

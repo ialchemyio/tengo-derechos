@@ -22,8 +22,8 @@ change must keep the trust chain intact.
 - **Legal-content edits** (changing what a guide tells a family to do or say).
   These cannot land via an anonymous PR. They go through the admin review
   console at `/admin/reviews`, which is gated by `ADMIN_TOKEN` and enforces
-  attorney-specialty allowlists. If you are an attorney willing to review,
-  email `reviewers@tengoderechos.org`.
+  attorney-specialty allowlists. A contact address for
+  attorneys willing to review will be listed here as soon as it works.
 - **Translations of legal content.** Spanish translations need attorney
   sign-off in addition to language review. Drafts welcome; merging requires
   the attorney pass.

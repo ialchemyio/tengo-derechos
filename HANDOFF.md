@@ -1,5 +1,16 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (last): mailbox addresses taken off the site
+**WHAT** Removed every @tengoderechos.org address, the reply times that depended on them, and `public/.well-known/security.txt`. Pages now say a contact address is coming. Monthly gifts are closed in the form and in `/api/donations/checkout` by `MONTHLY_OPEN` in `lib/donations.ts`.
+
+**WHY** The mailboxes don't exist yet. Owner chose to take the addresses off for now, and confirmed the other Terms promises: 2-business-day cancellation, 30-day refunds, yearly report, LA County venue.
+
+**STATE** Live checkout answers 503 (no Stripe key), so no donations can be made.
+
+**NEXT** Before adding `STRIPE_SECRET_KEY`: set up mail (nameservers are Cloudflare, but the MX records still point at Namecheap forwarding), send a test, put the address back in Terms (cancel, refund, contact), Privacy, Security, Accessibility, Methodology, Press, Audio, Team, `lib/seo.ts` and `security.txt`. `git show` of this commit has the old text. Only then set `MONTHLY_OPEN = true`.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (later): launch, Next.js 16.5.3, new typeface, cinematic pass
 **WHAT**
 - `55270ee` Next.js 16.5.3 and patched dependencies. This and the 3D home below were merged to `main` and are live.
@@ -13,7 +24,7 @@
 
 **VERIFIED** Node 22: `tsc`, `eslint`, `next build` exit 0; `node scripts/check-space.mjs` 63 passed, 0 failed, 95% of frames under 17 ms on a Mac; `npm audit --omit=dev` 0 vulnerabilities; routes compared with the live site.
 
-**STATE** UNVERIFIED: real phones, Safari, Firefox, Docker image. Dev-only dependencies still have npm advisories. Owner still has to confirm the Terms promises listed below. Rollback: `55270ee` (before this look), `8b3b862` (before the 3D home).
+**STATE** UNVERIFIED: real phones, Safari, Firefox, Docker image. Dev-only dependencies still have npm advisories. Rollback: `55270ee` (before this look), `8b3b862` (before the 3D home).
 
 **NEXT** Open the site on a real iPhone and a cheap Android and walk the whole house.
 

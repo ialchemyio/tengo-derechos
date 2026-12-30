@@ -60,8 +60,8 @@ const COPY: Record<
         body: [
           "Donations are processed by Stripe. Tengo Derechos never sees your card number. The payment screen shows the amount, currency, and — if you chose monthly — the recurring interval before you confirm.",
           "One-time donations are a single charge.",
-          "Monthly donations recur every month on the same calendar day until you cancel. To cancel a monthly gift, email donate@tengoderechos.org with the email address you used at checkout; we cancel within two business days and you will not be charged again.",
-          "Refunds: if you donated by mistake or for an amount you didn't intend, email donate@tengoderechos.org within 30 days. We will refund through Stripe — refunds appear on your statement in 5–10 business days. After 30 days we may decline a refund request if the funds have already been disbursed to program expenses.",
+          "Monthly donations recur every month on the same calendar day until you cancel. Monthly donations are not open yet. Before they open, this page will say how to cancel. We cancel within two business days of your request, and you will not be charged again.",
+          "Refunds: if you donated by mistake or for an amount you didn't intend, you can ask for a refund within 30 days. Online donations are not open yet; before they open, this page will say where to ask. We will refund through Stripe — refunds appear on your statement in 5–10 business days. After 30 days we may decline a refund request if the funds have already been disbursed to program expenses.",
           "Donations are not goods or services. You receive no product, no membership, no exclusive access in exchange for a donation. We will publish an annual transparency report showing how donations were spent.",
         ],
       },
@@ -113,7 +113,7 @@ const COPY: Record<
       {
         h: "Contact",
         body: [
-          "Questions about these Terms: hello@tengoderechos.org. Donations: donate@tengoderechos.org. Privacy: privacy@tengoderechos.org. Security disclosure: see /about/security and /.well-known/security.txt.",
+          "We do not have a contact address yet. It will be listed here as soon as it works.",
         ],
       },
     ],
@@ -163,8 +163,8 @@ const COPY: Record<
         body: [
           "Las donaciones se procesan en Stripe. Tengo Derechos nunca ve tu número de tarjeta. La pantalla de pago muestra el monto, la moneda y — si elegiste mensual — el intervalo recurrente antes de confirmar.",
           "Las donaciones únicas son un solo cargo.",
-          "Las donaciones mensuales se cobran cada mes en el mismo día calendario hasta que las canceles. Para cancelar un aporte mensual, escribe a donate@tengoderechos.org con el correo que usaste al donar; cancelamos en dos días hábiles y no se te volverá a cobrar.",
-          "Reembolsos: si donaste por error o por un monto distinto al que querías, escribe a donate@tengoderechos.org dentro de 30 días. Procesamos el reembolso por Stripe — verás el ajuste en tu estado de cuenta en 5–10 días hábiles. Después de 30 días podemos rechazar un reembolso si los fondos ya se asignaron a gastos del programa.",
+          "Las donaciones mensuales se cobran cada mes en el mismo día calendario hasta que las canceles. Las donaciones mensuales todavía no están abiertas. Antes de abrirlas, esta página dirá cómo cancelar. Cancelamos en dos días hábiles después de tu solicitud y no se te volverá a cobrar.",
+          "Reembolsos: si donaste por error o por un monto distinto al que querías, puedes pedir un reembolso dentro de 30 días. Las donaciones en línea todavía no están abiertas; antes de abrirlas, esta página dirá dónde pedirlo. Procesamos el reembolso por Stripe — verás el ajuste en tu estado de cuenta en 5–10 días hábiles. Después de 30 días podemos rechazar un reembolso si los fondos ya se asignaron a gastos del programa.",
           "Las donaciones no son bienes ni servicios. No recibes un producto, una membresía ni acceso exclusivo a cambio. Publicaremos un reporte anual de transparencia mostrando cómo se gastaron las donaciones.",
         ],
       },
@@ -216,7 +216,7 @@ const COPY: Record<
       {
         h: "Contacto",
         body: [
-          "Dudas sobre estos términos: hello@tengoderechos.org. Donaciones: donate@tengoderechos.org. Privacidad: privacy@tengoderechos.org. Divulgación de seguridad: ve a /es/about/security y /.well-known/security.txt.",
+          "Todavía no tenemos una dirección de contacto. La publicaremos aquí en cuanto funcione.",
         ],
       },
     ],

@@ -6,6 +6,9 @@ export const PRESET_CENTS = donationAmounts.map((d) => d * 100);
 export const MIN_CENTS = 100;
 export const MAX_CENTS = 500_000;
 
+// Monthly gifts stay closed until donors have a working way to cancel (Terms and the donation card must say how).
+export const MONTHLY_OPEN = false;
+
 export const impactCopy: Record<number, { en: string; es: string }> = {
   5: {
     en: "$5 helps print emergency rights cards",

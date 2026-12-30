@@ -8,6 +8,7 @@ import {
   startCheckout,
   MIN_CENTS,
   MAX_CENTS,
+  MONTHLY_OPEN,
 } from "@/lib/donations";
 import { dict, type Locale } from "@/lib/i18n";
 
@@ -102,6 +103,7 @@ export function DonationCard({ locale }: { locale: Locale }) {
         />
       </label>
 
+      {MONTHLY_OPEN ? (
       <label className="mt-3 flex items-center gap-2 text-sm text-zinc-700">
         <input
           type="checkbox"
@@ -112,6 +114,7 @@ export function DonationCard({ locale }: { locale: Locale }) {
         />
         {locale === "es" ? "Hacer donación mensual" : "Make this a monthly gift"}
       </label>
+      ) : null}
 
       {/* FTC-style recurring-billing disclosure. Mirrors what Stripe Checkout
           will show on its own confirmation screen, but surfaces it BEFORE the
@@ -120,8 +123,8 @@ export function DonationCard({ locale }: { locale: Locale }) {
       {monthly ? (
         <p className="mt-2 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
           {locale === "es"
-            ? "Se te cobrará cada mes en el mismo día del calendario hasta que canceles. Cancela en cualquier momento escribiendo a donate@tengoderechos.org — sin costos, sin condiciones."
-            : "You will be charged every month on the same calendar day until you cancel. Cancel anytime by emailing donate@tengoderechos.org — no fees, no questions."}
+            ? "Se te cobrará cada mes en el mismo día del calendario hasta que canceles. Puedes cancelar en cualquier momento; los Términos dicen cómo."
+            : "You will be charged every month on the same calendar day until you cancel. You can cancel anytime; the Terms say how."}
         </p>
       ) : null}
 

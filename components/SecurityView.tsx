@@ -8,12 +8,12 @@ const COPY: Record<
   en: {
     title: "Security",
     intro:
-      "We treat the safety of the people who use this site as a security property. If you are a researcher who has found a vulnerability, please report it through the responsible-disclosure process below.",
+      "We treat the safety of the people who use this site as a security property. If you are a researcher who has found a vulnerability, please read the note on reporting below.",
     sections: [
       {
         h: "Responsible disclosure",
         body: [
-          "Please do not publicly disclose a vulnerability before we have had a chance to fix it. Email security@tengoderechos.org with details and a reproduction. We will acknowledge within 72 hours and provide a remediation timeline.",
+          "Please do not publicly disclose a vulnerability before we have had a chance to fix it. We do not have a private address for reports yet. It will be listed here as soon as it works. Please do not open a public GitHub issue for a vulnerability.",
           "We do not yet run a paid bug-bounty program. We do publicly credit reporters (with consent) on /about/security under 'Hall of fame' once a fix has shipped.",
         ],
       },
@@ -57,7 +57,7 @@ const COPY: Record<
       {
         h: "security.txt",
         body: [
-          "We publish a machine-readable security.txt at /.well-known/security.txt per RFC 9116. Tools like the Mozilla HTTP Observatory and Internet.nl test for it automatically.",
+          "We will publish a machine-readable security.txt (RFC 9116) once we have a working address for reports.",
         ],
       },
     ],
@@ -65,12 +65,12 @@ const COPY: Record<
   es: {
     title: "Seguridad",
     intro:
-      "Tratamos la seguridad de las personas que usan este sitio como una propiedad de seguridad técnica. Si eres investigador y encontraste una vulnerabilidad, por favor repórtala mediante el proceso de divulgación responsable a continuación.",
+      "Tratamos la seguridad de las personas que usan este sitio como una propiedad de seguridad técnica. Si eres investigador y encontraste una vulnerabilidad, por favor lee la nota sobre reportes a continuación.",
     sections: [
       {
         h: "Divulgación responsable",
         body: [
-          "Por favor no divulgues públicamente una vulnerabilidad antes de que tengamos la oportunidad de corregirla. Escribe a security@tengoderechos.org con detalles y una reproducción. Acusamos recibo en 72 horas y proporcionamos un cronograma de corrección.",
+          "Por favor no divulgues públicamente una vulnerabilidad antes de que tengamos la oportunidad de corregirla. Todavía no tenemos una dirección privada para reportes. La publicaremos aquí en cuanto funcione. Por favor no abras un issue público en GitHub sobre una vulnerabilidad.",
           "Aún no operamos un programa de recompensas pagado. Sí reconocemos públicamente a los reportantes (con su consentimiento) en /about/security bajo «Salón de la fama» una vez publicado el arreglo.",
         ],
       },
@@ -114,7 +114,7 @@ const COPY: Record<
       {
         h: "security.txt",
         body: [
-          "Publicamos un security.txt legible por máquina en /.well-known/security.txt según el RFC 9116. Herramientas como Mozilla HTTP Observatory e Internet.nl lo verifican automáticamente.",
+          "Publicaremos un security.txt legible por máquina (RFC 9116) cuando tengamos una dirección que funcione para reportes.",
         ],
       },
     ],
@@ -129,22 +129,6 @@ export function SecurityView({ locale }: { locale: Locale }) {
       title={c.title}
       intro={c.intro}
       sections={c.sections}
-      meta={[
-        {
-          label: "RFC",
-          value: "9116",
-        },
-        {
-          label: locale === "es" ? "Contacto" : "Contact",
-          value: "security@tengoderechos.org",
-        },
-      ]}
-      cta={[
-        {
-          label: "security.txt",
-          href: "/.well-known/security.txt",
-        },
-      ]}
     />
   );
 }

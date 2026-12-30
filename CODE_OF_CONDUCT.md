@@ -34,7 +34,7 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Reports go to `conduct@tengoderechos.org`. We acknowledge within 72 hours.
+There is no address for reports yet. It will be listed here as soon as it works.
 The maintainers may, at their discretion, issue warnings, temporary bans,
 or permanent bans. Repeated or severe violations result in permanent ban
 from the repository.

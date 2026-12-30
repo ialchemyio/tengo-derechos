@@ -46,7 +46,7 @@ const COPY: Record<
       {
         h: "How to report a barrier",
         body: [
-          "Email accessibility@tengoderechos.org. Include the page URL, your assistive technology + browser, and a short description of the barrier. We acknowledge reports within 3 business days and aim to fix critical barriers within 14 days.",
+          "We do not have an address for reports yet. It will be listed here as soon as it works. When you write, include the page URL, your assistive technology and browser, and a short description of the barrier.",
         ],
       },
       {
@@ -104,7 +104,7 @@ const COPY: Record<
       {
         h: "Cómo reportar una barrera",
         body: [
-          "Escribe a accessibility@tengoderechos.org. Incluye la URL de la página, tu tecnología asistiva + navegador y una breve descripción de la barrera. Acusamos recibo en 3 días hábiles y buscamos resolver las barreras críticas en 14 días.",
+          "Todavía no tenemos una dirección para reportes. La publicaremos aquí en cuanto funcione. Cuando escribas, incluye la URL de la página, tu tecnología asistiva y navegador, y una breve descripción de la barrera.",
         ],
       },
       {

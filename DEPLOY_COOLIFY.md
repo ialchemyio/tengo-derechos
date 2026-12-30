@@ -111,7 +111,7 @@ the message "Donations are not yet enabled."
 SUPABASE_URL=https://<project>.supabase.co
 SUPABASE_ANON_KEY=eyJ...
 SUPABASE_SERVICE_ROLE_KEY=eyJ...
-RESOURCES_ADMIN_EMAIL=team@tengoderechos.org             # optional, fires moderator email on submit
+RESOURCES_ADMIN_EMAIL=<an inbox you read>                # optional, fires moderator email on submit
 RESEND_API_KEY=re_...                                    # optional
 ```
 
@@ -190,7 +190,6 @@ curl -s https://tengoderechos.org/sw.js | grep "Cache version:"
 # → Cache version: <COOLIFY_DEPLOYMENT_UUID>
 
 # Security disclosure visible
-curl -s https://tengoderechos.org/.well-known/security.txt
 
 # Embed cards work
 curl -sI https://tengoderechos.org/embed/ice-at-door | grep -i "content-security-policy"
@@ -276,7 +275,7 @@ Caddy (Coolify's reverse proxy) renews Let's Encrypt automatically every
 - [ ] `NEXT_PUBLIC_BUILD_ID` set (Coolify deployment UUID is fine).
 - [ ] Persistent volume `/app/data` mounted.
 - [ ] `https://tengoderechos.org` returns 200 over HTTPS.
-- [ ] `/sw.js`, `/.well-known/security.txt`, `/sitemap.xml`, `/robots.txt`
+- [ ] `/sw.js`, `/sitemap.xml`, `/robots.txt`
       all reachable.
 - [ ] `/embed/ice-at-door` returns CSP `frame-ancestors *;`.
 - [ ] `/admin/reviews` shows login form, login works, real attorney

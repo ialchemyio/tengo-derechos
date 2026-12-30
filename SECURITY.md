@@ -2,8 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please email `security@tengoderechos.org` with details and a reproduction.
-We acknowledge within 72 hours and provide a remediation timeline.
+There is no private address for reports yet. It will be listed here as soon as it works.
 
 Please do **not** open a public GitHub issue for vulnerabilities.
 
@@ -28,4 +27,4 @@ reporters (with consent) on `/about/security` once a fix has shipped.
 
 ## Machine-readable contact
 
-See [/.well-known/security.txt](https://tengoderechos.org/.well-known/security.txt) per RFC 9116.
+A `security.txt` (RFC 9116) will be published once there is a working address.

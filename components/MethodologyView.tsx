@@ -78,7 +78,7 @@ const COPY: Record<
       {
         h: "Corrections",
         body: [
-          "If you spot an error, email corrections@tengoderechos.org with the page URL and the specific claim. We review every report within 7 days. Substantive corrections are logged in the admin history feed and surfaced via lastUpdated.",
+          "We do not have a contact address for corrections yet. It will be listed here as soon as it works. Substantive corrections are logged in the admin history feed and surfaced via lastUpdated.",
         ],
       },
     ],
@@ -156,7 +156,7 @@ const COPY: Record<
       {
         h: "Correcciones",
         body: [
-          "Si detectas un error, escríbenos a corrections@tengoderechos.org con la URL y la afirmación específica. Revisamos cada reporte dentro de 7 días. Las correcciones sustantivas se registran en el historial de la consola y se reflejan en lastUpdated.",
+          "Todavía no tenemos una dirección para recibir correcciones. La publicaremos aquí en cuanto funcione. Las correcciones sustantivas se registran en el historial de la consola y se reflejan en lastUpdated.",
         ],
       },
     ],

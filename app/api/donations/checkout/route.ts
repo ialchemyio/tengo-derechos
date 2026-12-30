@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { MAX_CENTS, MIN_CENTS, PRESET_CENTS } from "@/lib/donations";
+import { MAX_CENTS, MIN_CENTS, MONTHLY_OPEN, PRESET_CENTS } from "@/lib/donations";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,6 +45,19 @@ export async function POST(req: NextRequest) {
   const amount = Number(body.amount);
   const monthly = !!body.monthly;
   const locale: "en" | "es" = body.locale === "es" ? "es" : "en";
+
+  if (monthly && !MONTHLY_OPEN) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          locale === "es"
+            ? "Las donaciones mensuales todavía no están abiertas."
+            : "Monthly donations are not open yet.",
+      },
+      { status: 400 }
+    );
+  }
 
   const isPreset = PRESET_CENTS.includes(amount);
   const isCustomValid =

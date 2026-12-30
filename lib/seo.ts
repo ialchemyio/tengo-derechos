@@ -10,7 +10,6 @@ import type { RightsTopic } from "./rights";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://tengoderechos.org";
 export const orgName = "Tengo Derechos";
-export const orgEmail = "hello@tengoderechos.org";
 
 const ogImage = `${siteUrl}/api/og`;
 
@@ -146,7 +145,6 @@ export const orgJsonLd = {
   description:
     "Bilingual emergency rights and resource information for immigrant families.",
   inLanguage: ["es", "en"],
-  email: orgEmail,
   sameAs: [],
   knowsLanguage: ["es", "en"],
 };

@@ -21,7 +21,6 @@ const COPY: Record<
         h: "Founder",
         body: [
           "Founder bio (placeholder). Replace with your photo, two paragraphs, and what makes you uniquely positioned to lead this work. A specific origin story converts every grant proposal more reliably than a generic mission statement.",
-          "Contact: founder@tengoderechos.org.",
         ],
       },
       {
@@ -47,7 +46,7 @@ const COPY: Record<
       {
         h: "Partner organizations",
         body: [
-          "(Recruiting.)  Letters of support: partners@tengoderechos.org.",
+          "(Recruiting.) Contact address coming soon.",
         ],
       },
     ],
@@ -68,7 +67,6 @@ const COPY: Record<
         h: "Fundador",
         body: [
           "Biografía del fundador (provisional). Reemplaza con tu foto, dos párrafos y lo que te coloca de forma única para liderar este trabajo. Una historia de origen específica convierte cada propuesta de donación más confiablemente que una declaración de misión genérica.",
-          "Contacto: founder@tengoderechos.org.",
         ],
       },
       {
@@ -94,7 +92,7 @@ const COPY: Record<
       {
         h: "Organizaciones aliadas",
         body: [
-          "(Reclutando.) Cartas de apoyo: partners@tengoderechos.org.",
+          "(Reclutando.) Pronto publicaremos una dirección de contacto.",
         ],
       },
     ],

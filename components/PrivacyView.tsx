@@ -71,14 +71,14 @@ const COPY: Record<
       {
         h: "Your rights under CCPA / GDPR",
         body: [
-          "Because we do not collect personal data on public visitors, there is nothing to access, correct, port, or delete on your behalf. If you submitted a community resource and want it removed before publication, email privacy@tengoderechos.org with the submission ID; we'll delete the row.",
+          "Because we do not collect personal data on public visitors, there is nothing to access, correct, port, or delete on your behalf. If you submitted a community resource and want it removed before publication, you will be able to ask us with the submission ID once our contact address is listed below; we'll delete the row.",
           "California residents have the right to know what is collected and to opt out of sale of personal information. We do not sell personal information. Period.",
         ],
       },
       {
         h: "Contact",
         body: [
-          "Privacy questions: privacy@tengoderechos.org. Security disclosure: see /about/security and /.well-known/security.txt.",
+          "We do not have a contact address yet. It will be listed here as soon as it works.",
         ],
       },
     ],
@@ -149,14 +149,14 @@ const COPY: Record<
       {
         h: "Tus derechos bajo CCPA / GDPR",
         body: [
-          "Como no recolectamos datos personales de visitantes públicos, no hay nada que acceder, corregir, portar o eliminar en tu nombre. Si enviaste un recurso comunitario y quieres que lo eliminemos antes de publicarlo, escribe a privacy@tengoderechos.org con el ID de envío; eliminaremos la fila.",
+          "Como no recolectamos datos personales de visitantes públicos, no hay nada que acceder, corregir, portar o eliminar en tu nombre. Si enviaste un recurso comunitario y quieres que lo eliminemos antes de publicarlo, podrás pedirlo con el ID de envío cuando publiquemos abajo nuestra dirección de contacto; eliminaremos la fila.",
           "Los residentes de California tienen el derecho de saber qué se recolecta y de optar por no vender su información personal. No vendemos información personal. Punto.",
         ],
       },
       {
         h: "Contacto",
         body: [
-          "Consultas de privacidad: privacy@tengoderechos.org. Divulgación de seguridad: ver /about/security y /.well-known/security.txt.",
+          "Todavía no tenemos una dirección de contacto. La publicaremos aquí en cuanto funcione.",
         ],
       },
     ],

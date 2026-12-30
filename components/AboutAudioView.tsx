@@ -26,7 +26,7 @@ const copy = {
       {
         h: "How to suggest a correction",
         body: [
-          "If you hear a mispronounced word or unnatural phrasing, please email audio@tengoderechos.org with the page URL and the phrase. We log all reports and re-record monthly.",
+          "We do not have an address for audio corrections yet. It will be listed here as soon as it works.",
           "Spanish recordings should sound natural for Mexican / Latino families. We are not trying to imitate any single regional accent.",
         ],
       },
@@ -61,7 +61,7 @@ const copy = {
       {
         h: "Cómo sugerir una corrección",
         body: [
-          "Si escuchas una palabra mal pronunciada o una frase poco natural, escríbenos a audio@tengoderechos.org con la URL y la frase. Registramos todos los reportes y volvemos a grabar cada mes.",
+          "Todavía no tenemos una dirección para correcciones de audio. La publicaremos aquí en cuanto funcione.",
           "Las grabaciones en español deben sonar naturales para familias mexicanas y latinas. No intentamos imitar un acento regional específico.",
         ],
       },
