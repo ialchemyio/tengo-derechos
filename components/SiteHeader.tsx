@@ -9,7 +9,7 @@ export function SiteHeader({ locale, wide = false }: { locale: Locale; wide?: bo
   const home = locale === "es" ? "/es" : "/";
   const donateHref = locale === "es" ? "/es/donate" : "/donate";
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--hairline)] bg-[color:var(--background)]/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-30 border-b border-[var(--hairline)] bg-[color:var(--background)]/95 backdrop-blur">
       <div className={`mx-auto flex items-center justify-between py-3 ${wide ? "max-w-[1288px] px-4 sm:px-6" : "max-w-5xl px-4"}`}>
         <Link
           href={home}
@@ -20,7 +20,7 @@ export function SiteHeader({ locale, wide = false }: { locale: Locale; wide?: bo
             className="transition group-hover:scale-105"
             title=""
           />
-          <span className="font-display text-base font-bold tracking-tight text-[var(--accent)] sm:text-lg">
+          <span className="site-header__name font-display text-base font-extrabold min-[385px]:text-lg text-[var(--accent)] sm:text-xl">
             Tengo Derechos
           </span>
         </Link>

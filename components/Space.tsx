@@ -16,12 +16,12 @@ import "./space.css";
 
 const COPY = {
   es: {
-    walk: "Recorrer la casa", skip: "Ver las guías", steps: "pasos", step: "Paso a paso", full: "Guía completa", say: "Puedes decir",
+    walk: "Recorrer la casa", skip: "Ver las guías", step: "Paso a paso", full: "Guía completa", say: "Puedes decir",
     dont: "Evita", listen: "Escuchar", of: "de", prev: "Paso anterior", next: "Paso siguiente", close: "Cerrar", view: "Ver",
     rooms: "Situaciones", room: "Situación", end: "Que toda tu familia lo sepa.",
   },
   en: {
-    walk: "Walk through the house", skip: "See the guides", steps: "steps", step: "Step by step", full: "Full guide", say: "You may say",
+    walk: "Walk through the house", skip: "See the guides", step: "Step by step", full: "Full guide", say: "You may say",
     dont: "Avoid", listen: "Listen", of: "of", prev: "Previous step", next: "Next step", close: "Close", view: "View",
     rooms: "Situations", room: "Situation", end: "Make sure your whole family knows.",
   },
@@ -69,7 +69,7 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
     root.dataset.space = "1";
     let off = false;
     const font = getComputedStyle(document.querySelector("#hero-title")!).fontFamily;
-    Promise.all([import("@/lib/space-scene"), document.fonts.load(`700 80px ${font}`).catch(() => null)])
+    Promise.all([import("@/lib/space-scene"), document.fonts.load(`800 condensed 80px ${font}`).catch(() => null)])
       .then(([{ mountSpace }]) => {
         if (off || !canvas.current) return;
         scene.current = mountSpace({
@@ -110,6 +110,14 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
     };
   }, [tier, failed, rooms, t, goTo]);
 
+  // the header is part of the picture until the walk has scrolled away
+  useEffect(() => {
+    const root = document.documentElement;
+    const io = new IntersectionObserver(([x]) => { root.toggleAttribute("data-past", !x.isIntersecting); }, { rootMargin: "0px 0px -95% 0px" });
+    if (track.current) io.observe(track.current);
+    return () => { io.disconnect(); root.removeAttribute("data-past"); };
+  }, []);
+
   const open = focus !== null;
   useEffect(() => {
     if (!open) return;
@@ -135,7 +143,7 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
 
   return (
     <section ref={track} className="space" style={{ "--walk": walkLength(rooms.length) } as CSSProperties} aria-labelledby="hero-title">
-      <div ref={stage} className={`space__stage ${ready ? "is-ready" : ""} ${room > -2 ? "is-inside" : ""}`}>
+      <div ref={stage} className={`space__stage ${ready ? "is-ready" : ""} ${room > -2 ? "is-inside" : ""} ${room >= 0 && !open ? "is-titled" : ""}`}>
         <ul className="space__fan" aria-hidden="true">
           {fan.map((c, i) => (
             <li key={`${c.room}-${c.n}`} className={c.say ? "is-say" : ""} style={{ "--i": i - 2 } as CSSProperties}>
@@ -163,9 +171,8 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
             {rooms.map((r, i) => (
               <div key={r.slug} className={`space__room ${room === i && !open ? "is-on" : ""}`}>
                 <h2>{r.name}</h2>
-                <p>{r.cards.length} {t.steps}</p>
                 <div>
-                  <button type="button" className="btn btn--solid" onClick={(e) => tour(i, e.currentTarget)}>{t.step}</button>
+                  <button type="button" className="btn btn--paper" onClick={(e) => tour(i, e.currentTarget)}>{t.step}</button>
                   <Link className="more" href={r.href}>{t.full}<ArrowRight size={18} aria-hidden /></Link>
                 </div>
               </div>
@@ -173,12 +180,12 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
 
             <div className={`space__end ${room === rooms.length ? "is-on" : ""}`}>
               <p>{t.end}</p>
-              <Link className="btn btn--solid" href={plan.href}>{plan.label}</Link>
+              <Link className="btn btn--paper" href={plan.href}>{plan.label}</Link>
             </div>
 
             <nav className={`space__guide ${room > -2 && room < rooms.length && !open ? "is-on" : ""}`} aria-label={t.rooms}>
               {rooms.map((r, i) => (
-                <button key={r.slug} type="button" aria-current={room === i ? "true" : undefined} onClick={() => goTo(roomStop(i))}><span>{r.name}</span></button>
+                <button key={r.slug} type="button" aria-current={room === i ? "true" : undefined} className={i < room ? "is-done" : undefined} onClick={() => goTo(roomStop(i))}><span>{r.name}</span></button>
               ))}
               <a href="#guias"><span>{t.skip}</span></a>
             </nav>

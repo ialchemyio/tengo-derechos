@@ -1,25 +1,14 @@
 import "./globals.css";
-import { Inter, Newsreader } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { baseMetadata, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { OfflineStatus } from "@/components/OfflineStatus";
 import { CookieNoticeRoot } from "@/components/CookieNoticeRoot";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-// Newsreader: a modern news-grade serif designed for civic/editorial reading.
-// Clean unadorned letterforms (no swashy `f` like Fraunces had), strong
-// presence at 700/800, reads as authoritative and trustworthy. Used by
-// civic-info publishers like The Markup. Pairs cleanly with Inter body.
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-  weight: ["600", "700", "800"],
-});
+// Archivo, one variable family for everything (Omnibus-Type, Buenos Aires). Headings use its condensed, heavy cut:
+// poster lettering that stays plain and lets the words people need to say out loud be printed large. Text uses the
+// normal width.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 // Favicon set is auto-wired by Next.js from:
 //   app/favicon.ico        — legacy fallback (16/32/48 bundled)
@@ -45,7 +34,7 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${archivo.variable} h-full antialiased`}
     >
       <head>
         {/* Reserve the home walk's scroll length before first paint, so nothing below it jumps (components/space.css). */}

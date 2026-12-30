@@ -126,11 +126,15 @@ async function firstVisit(w, h) {
   const p = await open(w, h, { fresh: true }); await p.waitForSelector(".cookie-notice"); await wait(3000);
   const hit = await p.evaluate(() => { const a = document.querySelector(".btn--help"), r = a.getBoundingClientRect(); return [r.top + 3, r.bottom - 3].every((y) => a.contains(document.elementFromPoint(r.left + r.width / 2, y))); });
   say(hit, `first visit ${w}x${h}: nothing covers the help button`);
+  const lines = await p.evaluate(() => { const top = document.querySelector(".site-header").offsetHeight; return [...document.querySelectorAll("#hero-title span")].every((e) => { const q = e.getBoundingClientRect(); return q.top >= top - 4 && q.height < 1.5 * parseFloat(getComputedStyle(e).fontSize); }); });
+  say(lines, `first visit ${w}x${h}: headline is whole, one sentence a line`);
   const over = await p.evaluate(() => document.querySelector("header").scrollWidth - innerWidth);
   say(over <= 0, `first visit ${w}x${h}: header fits`, `${over}px`);
   const f = [await snap(p, `size-${w}x${h}-0`)];
   await p.click(".cookie-notice button"); await to(p, stop(1)); await wait(1800); f.push(await snap(p, `size-${w}x${h}-1`));
   await p.click(".space__room.is-on .btn"); await wait(2000); f.push(await snap(p, `size-${w}x${h}-2`));
+  const paper = await p.evaluate(() => getComputedStyle(document.querySelector(".space__panel")).backgroundColor);
+  say(/^rgb\(/.test(paper), `${w}x${h}: step panel stands on solid paper`, paper);
   await sheet(f, `proof/sheet-size-${w}x${h}.jpg`, 3, w > h ? 640 : 360); await p.close();
 }
 async function shareImage() {

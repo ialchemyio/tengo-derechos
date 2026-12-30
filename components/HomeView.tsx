@@ -41,7 +41,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <section id="guias" className="scroll-mt-16">
           <div className="mx-auto flex max-w-[1288px] flex-wrap items-end justify-between gap-x-8 gap-y-3 px-5 pb-9 pt-16 sm:px-6 sm:pt-24">
-            <h2 className="font-display text-4xl font-bold leading-[1.05] text-[var(--accent)] sm:text-6xl">{t.whatHappening}</h2>
+            <h2 className="font-display text-5xl font-extrabold leading-[.96] text-[var(--accent)] sm:text-7xl">{t.whatHappening}</h2>
             <Link href={p("/emergency")} className="more text-[var(--accent)]">
               {es ? "Ver toda la ayuda de emergencia" : "See all emergency help"}
               <ArrowRight size={18} aria-hidden />
@@ -69,7 +69,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <section className="mx-auto grid max-w-[1288px] gap-x-16 gap-y-10 px-5 py-16 sm:px-6 sm:py-24 md:grid-cols-[1.1fr_1fr]">
           <div>
-            <h2 className="font-display text-4xl font-bold leading-[1.05] text-[var(--accent)] sm:text-5xl">
+            <h2 className="font-display text-5xl font-extrabold leading-[.96] text-[var(--accent)] sm:text-6xl">
               {es ? "Encuentra a alguien que te ayude" : "Find someone who can help"}
             </h2>
             <ul className="mt-8 border-t border-[var(--hairline)]">
@@ -81,7 +81,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                 <li key={x.href} className="border-b border-[var(--hairline)]">
                   <Link href={p(x.href)} className="group flex items-center justify-between gap-6 py-5">
                     <span>
-                      <span className="font-display block text-2xl font-bold text-[var(--accent)] group-hover:text-[var(--brand-deep)]">{x.title}</span>
+                      <span className="font-display block text-3xl font-extrabold leading-tight text-[var(--accent)] group-hover:text-[var(--brand-deep)]">{x.title}</span>
                       <span className="text-[var(--muted)]">{x.sub}</span>
                     </span>
                     <ArrowRight className="shrink-0 text-[var(--brand-deep)] transition group-hover:translate-x-1.5" aria-hidden />
@@ -92,7 +92,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
           <div className="flex flex-col justify-between gap-10 bg-[var(--accent)] p-7 text-[#fdf6e9] sm:p-10">
             <div>
-              <h2 className="font-display text-4xl font-bold leading-[1.05]">
+              <h2 className="font-display text-5xl font-extrabold leading-[.96] sm:text-6xl">
                 {es ? "Prepárense antes de que pase algo" : "Get ready before anything happens"}
               </h2>
               <p className="mt-4 text-lg text-[#dde2ec]">
@@ -111,7 +111,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <div className="mx-auto flex max-w-[1288px] flex-col gap-8 px-5 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-6">
               <Heart className="heartbeat h-14 w-14 shrink-0 fill-white stroke-white" aria-hidden />
-              <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">
+              <h2 className="font-display text-4xl font-extrabold leading-none sm:text-5xl">
                 {es ? "Apoya a las familias en momentos difíciles" : "Support families in difficult moments"}
               </h2>
             </div>
@@ -121,7 +121,7 @@ export function HomeView({ locale }: { locale: Locale }) {
 
         <div className="mx-auto max-w-[1288px] space-y-4 px-5 pt-14 sm:px-6">
           <div className="flex flex-col items-start gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-2xl font-bold text-[var(--accent)]">
+            <p className="font-display text-3xl font-extrabold leading-tight text-[var(--accent)]">
               {es ? "Comparte estas guías con quien lo necesite." : "Share these guides with someone who needs them."}
             </p>
             <ShareWhatsAppButton url={`${siteUrl}${es ? "/es" : "/"}`} locale={locale} />

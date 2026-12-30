@@ -58,8 +58,8 @@ const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2,
 
 // Three moments of the same morning: before dawn, sunrise, day.
 const HOURS = [
-  { top: "#14203c", low: "#d8724c", amb: "#8f8fb4", ambK: 0.62, sun: "#ff9a5c", sunK: 1.5, lamp: 1.15, tan: 0.34 },
-  { top: "#4f78b0", low: "#ffc39a", amb: "#cfc8d6", ambK: 0.66, sun: "#ffc890", sunK: 1.25, lamp: 0.45, tan: 0.5 },
+  { top: "#14203c", low: "#d8724c", amb: "#8f8fb4", ambK: 0.62, sun: "#ff9a5c", sunK: 1.5, lamp: 1.15, tan: 0.27 },
+  { top: "#4f78b0", low: "#ffc39a", amb: "#cfc8d6", ambK: 0.66, sun: "#ffc890", sunK: 1.25, lamp: 0.45, tan: 0.45 },
   { top: "#86b2de", low: "#fff0da", amb: "#eae8ee", ambK: 0.72, sun: "#ffe9c6", sunK: 0.95, lamp: 0.1, tan: 0.74 },
 ].map((h) => ({ ...h, top: new THREE.Color(h.top), low: new THREE.Color(h.low), amb: new THREE.Color(h.amb), sun: new THREE.Color(h.sun) }));
 
@@ -79,11 +79,23 @@ export function mountSpace(o: Opts): SpaceScene {
   const BACK_Z = END_Z - 14; // the terrace's far wall
 
   const LIGHT = /* glsl */ `
-    uniform vec3 uTop, uLow, uAmb, uSunC; uniform vec3 uSun; uniform float uLamp;
+    uniform vec3 uTop, uLow, uAmb, uSunC; uniform vec3 uSun; uniform float uLamp, uTime, uExpo;
     float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
       return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ return noise(p) * .5 + noise(p * 2.1 + 7.) * .27 + noise(p * 4.3 + 3.) * .15 + noise(p * 9.1) * .08; }
     float px(float e, float d){ return smoothstep(-e, e, d); }
+    vec3 skyAt(vec3 d){
+      float a = max(dot(d, normalize(uSun)), 0.);
+      return mix(uLow, uTop, pow(smoothstep(-.02, .62, clamp(d.y, 0., 1.)), .72)) + uSunC * (.34 * pow(a, 9.) + .5 * pow(a, 90.));
+    }
+    // film: cool shadows, warm lights, and highlights that roll off instead of clipping to white
+    vec3 grade(vec3 c){
+      c *= uExpo;
+      float l = dot(c, vec3(.3, .55, .15));
+      c *= mix(vec3(.93, .96, 1.08), vec3(1.02, 1., .965), smoothstep(.0, .5, l));
+      return mix(c, .62 + .38 * tanh((c - .62) / .38), step(.62, c));
+    }
     // Does the sun reach this point? Over the wall on the sun's side and over (or through the door of) the wall ahead.
     float sunAt(vec3 p){
       float e = .02 + distance(p.xz, cameraPosition.xz) * .002;
@@ -92,14 +104,20 @@ export function mountSpace(o: Opts): SpaceScene {
       float k = floor((${FACADE_Z.toFixed(2)} - p.z) / ${LEN.toFixed(2)});
       float z1 = yard ? ${FACADE_Z.toFixed(2)} : ${FACADE_Z.toFixed(2)} - (k + 1.) * ${LEN.toFixed(2)};
       float t = max(p.z - z1, 0.), y = p.y + uSun.y * t, x = p.x + uSun.x * t;
-      float over = px(e * 2., y - (yard ? ${FACADE_H.toFixed(2)} : ${H.toFixed(2)}));
-      float door = px(e, ${DOOR.toFixed(2)} - abs(x)) * px(e, ${DOOR_H.toFixed(2)} - y);
+      float over = px(e * 2. + min(t * .012, .16), y - (yard ? ${FACADE_H.toFixed(2)} : ${H.toFixed(2)}));
+      float soft = e + min(t * .011, .13); // the further from the wall that casts it, the softer the edge
+      float door = px(soft, ${DOOR.toFixed(2)} - abs(x)) * px(soft, ${DOOR_H.toFixed(2)} - y);
       float side = yard ? 1. : px(e * 2., p.y + uSun.y * max((${HALF.toFixed(2)} - p.x) / max(uSun.x, .01), 0.) - ${H.toFixed(2)});
       // through the door the light has already cleared the side wall if it lands inside the opening
       side = max(side, step(x, ${HALF.toFixed(2)}));
       return max(over, door) * side;
     }
-    vec3 haze(vec3 c, vec3 w){ float d = distance(w, cameraPosition); return mix(c, uLow * .92, .62 * (1. - exp(-pow(d * .0125, 2.)))); }
+    // morning air: thickens with distance and glows toward the sun
+    vec3 haze(vec3 c, vec3 w){
+      vec3 v = w - vec3(cameraPosition.x, abs(cameraPosition.y), cameraPosition.z); float d = length(v);
+      float s = pow(max(dot(v / d, normalize(uSun)), 0.), 7.);
+      return mix(c, uLow * .9 + uSunC * .34 * s, (.62 + .2 * s) * (1. - exp(-pow(d * (.0125 + .009 * s), 2.))));
+    }
   `;
   const WALL_FRAG = /* glsl */ `
     varying vec3 vW; varying vec3 vN;
@@ -123,25 +141,40 @@ export function mountSpace(o: Opts): SpaceScene {
       float grain = noise(g * vec2(.7, 1.1)) * .5 + noise(g * 4.3) * .3 + noise(g * 23.) * .2;
       float sky = mix(.72, 1.08, smoothstep(0., uH, w.y)) * (1. - .22 * exp(-w.y * 3.2)); // open roof: brighter near the top
       float sun = sunAt(w + n * .03) * max(dot(n, normalize(uSun)), 0.);
-      vec3 c = uColor * (.9 + grain * .2) * (uAmb * sky + uSunC * sun * 1.6 + vec3(1., .74, .46) * lamp * uLamp * 1.1 + uSunC * uBounce * (1.15 - w.y * .1)) * (1. - shade);
-      gl_FragColor = vec4(haze(c, w), 1.);
+      // the trowel's marks catch light that comes from the side
+      float relief = (noise(g * 5. + vec2(.09, .12)) - noise(g * 5.)) + .6 * (noise(g * 14. + .1) - noise(g * 14.));
+      // corners hold shadow, and the sunlit floor throws warm light back up the wall
+      float inside = step(w.z, ${FACADE_Z.toFixed(2)}) * step(${END_Z.toFixed(2)}, w.z) * step(abs(w.x), ${(HALF + 0.01).toFixed(2)});
+      float kz = mod(${FACADE_Z.toFixed(2)} - w.z, ${LEN.toFixed(2)});
+      float corner = abs(n.z) > .5 ? ${HALF.toFixed(2)} - abs(w.x) : mix(9., min(kz, ${LEN.toFixed(2)} - kz) - ${(THICK / 2).toFixed(2)}, step(${(HALF - 0.1).toFixed(2)}, abs(w.x)));
+      float ao = 1. - inside * .36 * exp(-max(corner, 0.) * 1.7);
+      vec3 bounce = uSunC * .2 * exp(-w.y * .8) * inside;
+      vec3 c = uColor * (.9 + grain * .2) * (1. + relief * (.12 + .5 * lamp * uLamp + .7 * sun)) * (uAmb * sky * ao + bounce + uSunC * sun * 1.6 + vec3(1., .74, .46) * lamp * uLamp * 1.1 + uSunC * uBounce * (1.15 - w.y * .1)) * (1. - shade);
+      gl_FragColor = vec4(grade(haze(c, w)), 1.);
       #include <colorspace_fragment>
     }
   `;
   const SOLID_FRAG = /* glsl */ `
-    varying vec3 vW; varying vec3 vN; uniform vec3 uColor; uniform float uGlow;
+    varying vec3 vW; varying vec3 vN; uniform vec3 uColor; uniform float uGlow, uGloss;
     ${LIGHT}
     void main(){
       float s = vW.y < 0. ? -1. : 1.;
       vec3 w = vec3(vW.x, abs(vW.y), vW.z), n = normalize(vec3(vN.x, vN.y * s, vN.z));
       float face = .74 + .26 * n.y + .1 * abs(n.x);
       vec3 c = uColor * (uAmb * face * mix(.78, 1., smoothstep(0., 1.4, w.y)) + uSunC * sunAt(w + n * .02) * max(dot(n, normalize(uSun)), 0.) * 1.5 + vec3(1., .74, .46) * uLamp * .16 * max(-n.x * sign(w.x) + .3, 0.));
-      gl_FragColor = vec4(mix(haze(c, w), uColor, uGlow), 1.);
+      if (uGloss > 0.) {
+        // paint, glass and metal pick up the sky, more at a glancing angle; low reflections see the walls instead
+        vec3 v = normalize(w - vec3(cameraPosition.x, cameraPosition.y * s, cameraPosition.z)), r = reflect(v, n);
+        float f = clamp(.045 * uGloss + pow(1. - max(dot(n, -v), 0.), 5.) * .8, 0., .85);
+        c = mix(c, mix(uAmb * .22, skyAt(r), smoothstep(.02, .5, r.y)), f);
+        c += uSunC * pow(max(dot(r, normalize(uSun)), 0.), 160.) * sunAt(w + n * .02) * .9;
+      }
+      gl_FragColor = vec4(mix(grade(haze(c, w)), uColor, uGlow), 1.);
       #include <colorspace_fragment>
     }
   `;
   const FLOOR_FRAG = /* glsl */ `
-    varying vec3 vW; ${LIGHT}
+    varying vec3 vW; uniform vec3 uWall[${N}]; ${LIGHT}
     void main(){
       vec3 v = normalize(cameraPosition - vW);
       float far = distance(vW, cameraPosition) * .0016;
@@ -151,10 +184,16 @@ export function mountSpace(o: Opts): SpaceScene {
       float vein = noise(vW.xz * 1.1) * .5 + noise(vW.xz * 6.) * .3 + noise(vW.xz * 24.) * .2;
       float sun = sunAt(vec3(vW.x, .01, vW.z));
       vec3 stone = vec3(.60, .44, .33) * (.78 + vein * .34 + tint * .16) * (1. - joint * .4);
-      vec3 c = stone * (uAmb * .8 + uSunC * sun * 1.15);
+      // colour from the painted walls spills onto the stone beside them, and the stone darkens where they meet
+      float k = floor((${FACADE_Z.toFixed(2)} - vW.z) / ${LEN.toFixed(2)}), edge = ${HALF.toFixed(2)} - abs(vW.x);
+      vec3 spill = vec3(0.);
+      for (int i = 0; i < ${N}; i++) spill += uWall[i] * step(abs(k - float(i)), .1);
+      float inside = step(0., k) * step(k, ${(N - 1).toFixed(1)}) * step(0., edge);
+      vec3 c = stone * (uAmb * .8 * (1. - inside * .4 * exp(-edge * 2.6)) + uSunC * sun * 1.15 + spill * inside * .55 * exp(-edge * .75));
       float a = mix(.5, .93, pow(clamp(v.y, 0., 1.), .6)) + joint * .1;
+      a = clamp(a + (vein - .5) * .22, 0., 1.); // worn unevenly, so it does not mirror like glass
       a = mix(a, 1., sun * .55);
-      gl_FragColor = vec4(haze(c, vW), min(a, 1.));
+      gl_FragColor = vec4(grade(haze(c, vW)), min(a, 1.));
       #include <colorspace_fragment>
     }
   `;
@@ -162,12 +201,15 @@ export function mountSpace(o: Opts): SpaceScene {
     varying vec3 vW; ${LIGHT}
     void main(){
       vec3 d = normalize(vec3(vW.x, abs(vW.y), vW.z) - vec3(cameraPosition.x, 0., cameraPosition.z));
-      float h = clamp(d.y, 0., 1.);
-      vec3 c = mix(uLow, uTop, pow(smoothstep(-.02, .62, h), .72));
-      float a = max(dot(d, normalize(uSun)), 0.);
-      c += uSunC * (.34 * pow(a, 9.) + .5 * pow(a, 90.));
-      c = mix(c, vec3(1., .95, .84), smoothstep(.99905, .9993, a));
-      gl_FragColor = vec4(c, 1.);
+      float h = clamp(d.y, 0., 1.), a = max(dot(d, normalize(uSun)), 0.);
+      vec3 c = skyAt(d);
+      c = mix(c, vec3(1., .95, .84) * 1.25, smoothstep(.99905, .9993, a));
+      // long dawn clouds, lit from below by a sun that is still under them
+      vec2 q = vec2(d.x * 1.5 / (h + .32), 3.4 / (h + .26)) + vec2(uTime * .006, 0.);
+      float m = fbm(q + fbm(q * .7) * .7), cover = smoothstep(.47, .74, m) * smoothstep(.05, .2, h) * (1. - smoothstep(.62, .95, h));
+      vec3 lit = mix(uTop, uLow, .55) * .96 + uSunC * (.1 + .42 * pow(a, 5.));
+      c = mix(c, mix(lit, uTop * .82, smoothstep(.6, .9, m) * .55), cover * .72);
+      gl_FragColor = vec4(grade(c), 1.);
       #include <colorspace_fragment>
     }
   `;
@@ -189,7 +231,7 @@ export function mountSpace(o: Opts): SpaceScene {
       if (abs(vN.z) > .5) c = texture2D(uMap, vUv, uMirror * (1. + abs(vW.y) * 1.4)).rgb;
       // lit enough to read at any hour
       c *= mix(vec3(1.), uAmb + vec3(1., .8, .58) * uLamp * .55, .42) * (.94 + uLift * .1);
-      gl_FragColor = vec4(haze(c, vec3(vW.x, abs(vW.y), vW.z)), 1.);
+      gl_FragColor = vec4(grade(haze(c, vec3(vW.x, abs(vW.y), vW.z))), 1.);
       #include <colorspace_fragment>
     }
   `;
@@ -204,10 +246,11 @@ export function mountSpace(o: Opts): SpaceScene {
   const mirror = new THREE.Group();
   mirror.scale.y = -1;
   scene.add(building, mirror);
-  const camera = new THREE.PerspectiveCamera(portrait ? 60 : 46, 1, 0.1, 260);
+  const lens = portrait ? 60 : 46;
+  const camera = new THREE.PerspectiveCamera(lens, 1, 0.1, 260);
   const day = {
     uTop: { value: new THREE.Color() }, uLow: { value: new THREE.Color() }, uAmb: { value: new THREE.Color() },
-    uSunC: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0.3, 0.3, -1) }, uLamp: { value: 1 },
+    uSunC: { value: new THREE.Color() }, uSun: { value: new THREE.Vector3(0.3, 0.3, -1) }, uLamp: { value: 1 }, uTime: { value: 0 }, uExpo: { value: 1 },
   };
   const setHour = (t: number) => {
     const i = t < 0.5 ? 0 : 1, f = clamp(t * 2 - i, 0, 1), a = HOURS[i], b = HOURS[i + 1];
@@ -235,8 +278,8 @@ export function mountSpace(o: Opts): SpaceScene {
     mirror.add(b);
     return [a, b] as const;
   };
-  const solidMat = (color: string, glow = 0) =>
-    keep(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: SOLID_FRAG, uniforms: { ...day, uColor: { value: new THREE.Color(color) }, uGlow: { value: glow } } }));
+  const solidMat = (color: string, glow = 0, gloss = 0) =>
+    keep(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: SOLID_FRAG, uniforms: { ...day, uColor: { value: new THREE.Color(color) }, uGlow: { value: glow }, uGloss: { value: gloss } } }));
 
   // --- cards ---
   type Card = {
@@ -272,6 +315,7 @@ export function mountSpace(o: Opts): SpaceScene {
     el.width = W;
     el.height = T;
     const g = el.getContext("2d")!;
+    if ("wordSpacing" in g) g.wordSpacing = `${u * 0.9}px`; // the condensed cut sets words very close
     const say = !!c.say, room = rooms[c.room];
     const paper = say ? "#a42a1c" : "#fdf6e9", ink = say ? "#fff6ea" : "#1f2c44";
     g.fillStyle = paper;
@@ -280,22 +324,22 @@ export function mountSpace(o: Opts): SpaceScene {
     g.fillRect(u * 9, u * 11, u * 82, u * 0.9);
     g.fillStyle = ink;
     g.textBaseline = "alphabetic";
-    g.font = `700 ${u * 17}px ${o.font}`;
+    g.font = `800 condensed ${u * 20}px ${o.font}`;
     g.fillText(String(c.n), u * 9, u * 31);
     if (say) {
-      g.font = `600 ${u * 6.4}px ${o.font}`;
+      g.font = `600 ${u * 6}px ${o.font}`;
       g.textAlign = "right";
       g.fillText(o.sayLabel, u * 91, u * 30);
       g.textAlign = "left";
     }
     const text = say ? `“${c.say}”` : c.command;
-    let size = u * 14, lines: string[] = [];
+    let size = u * 16.4, lines: string[] = [];
     for (; size > u * 6; size -= u * 0.4) {
-      g.font = `700 ${size}px ${o.font}`;
+      g.font = `800 condensed ${size}px ${o.font}`;
       lines = wrap(g, text, u * 82);
-      if (lines.length * size * 1.08 < T - u * 50 && lines.every((l) => g.measureText(l).width <= u * 82)) break;
+      if (lines.length * size * 1.02 < T - u * 48 && lines.every((l) => g.measureText(l).width <= u * 82)) break;
     }
-    lines.forEach((l, i) => g.fillText(l, u * 9, T - u * 11 - (lines.length - 1 - i) * size * 1.08));
+    lines.forEach((l, i) => g.fillText(l, u * 9, T - u * 11 - (lines.length - 1 - i) * size * 1.02));
     const t = keep(new THREE.CanvasTexture(el));
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = Math.min(tier === 1 ? 4 : 12, renderer.capabilities.getMaxAnisotropy());
@@ -395,7 +439,7 @@ export function mountSpace(o: Opts): SpaceScene {
     s.renderOrder = 6;
     scene.add(s);
   };
-  const cream = solidMat("#f6ead6"), dark = solidMat("#1d2333"), steel = solidMat("#8d8f98");
+  const cream = solidMat("#f6ead6"), dark = solidMat("#1d2333"), steel = solidMat("#8d8f98", 0, 5);
   let warrant: readonly THREE.Mesh[] = [], blink: THREE.ShaderMaterial | null = null;
 
   rooms.forEach((room, k) => {
@@ -407,21 +451,21 @@ export function mountSpace(o: Opts): SpaceScene {
       place([
         box(0.09, 3.3, 1.86, q * 0.05, 1.76, 0),
         ...[-0.44, 0.44].flatMap((dz) => [box(0.05, 1.16, 0.62, q * 0.11, 2.56, dz), box(0.05, 1.36, 0.62, q * 0.11, 0.98, dz)]),
-      ], solidMat("#274b7a"), x, z);
-      place([tube(0.075, 0.16, "x", q * 0.18, 1.62, 0.74), tube(0.035, 0.08, "x", q * 0.12, 2.05, 0), box(0.05, 0.09, 0.42, q * 0.13, 2.02, 0.74), ...Array.from({ length: 6 }, (_, i) => tube(0.022, 0.05, "z", q * 0.17, 1.98 - Math.sin((i / 5) * Math.PI) * 0.16, 0.6 + i * 0.075, 10))], solidMat("#d8a94a"), x, z);
+      ], solidMat("#274b7a", 0, 0.8), x, z);
+      place([tube(0.075, 0.16, "x", q * 0.18, 1.62, 0.74), tube(0.035, 0.08, "x", q * 0.12, 2.05, 0), box(0.05, 0.09, 0.42, q * 0.13, 2.02, 0.74), ...Array.from({ length: 6 }, (_, i) => tube(0.022, 0.05, "z", q * 0.17, 1.98 - Math.sin((i / 5) * Math.PI) * 0.16, 0.6 + i * 0.075, 10))], solidMat("#d8a94a", 0, 6), x, z);
       warrant = place([box(0.78, 0.014, 0.6, 0, 0.02, 0)], solidMat("#fffdf6", 0.3), x, z);
       ground(0.8, 2.4, x + q * 0.3, z);
     }
     if (room.slug === "police-stop") {
       // a family car, pulled over to the side
-      const x = s * (HALF - (portrait ? 1.08 : 1.75)), body = solidMat("#d9cbb4"), w = portrait ? 1.5 : 1.78;
+      const x = s * (HALF - (portrait ? 1.08 : 1.75)), body = solidMat("#d9cbb4", 0, 1.6), w = portrait ? 1.5 : 1.78;
       const slab = (pts: [number, number][], width: number) => {
         const sh = new THREE.Shape();
         pts.forEach(([a, b], i) => (i ? sh.lineTo(a, b) : sh.moveTo(a, b)));
         return new THREE.ExtrudeGeometry(sh, { depth: width, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3 }).translate(0, 0, -width / 2).rotateY(Math.PI / 2);
       };
       place([slab([[-2.2, 0.36], [2.2, 0.36], [2.24, 0.72], [2.1, 0.96], [1.05, 1.06], [-1.75, 1.06], [-2.2, 0.98]], w), slab([[-1.62, 1.06], [1.02, 1.06], [0.98, 1.1], [-1.6, 1.1]], w - 0.1), slab([[-1.2, 1.6], [0.22, 1.6], [0.16, 1.67], [-1.12, 1.67]], w - 0.3), box(w - 0.18, 0.56, 0.07, 0, 1.34, 0.36)], body, x, z);
-      place([slab([[-1.56, 1.09], [0.94, 1.09], [0.2, 1.6], [-1.18, 1.6]], w - 0.26)], solidMat("#24324d"), x, z);
+      place([slab([[-1.56, 1.09], [0.94, 1.09], [0.2, 1.6], [-1.18, 1.6]], w - 0.26)], solidMat("#24324d", 0, 4), x, z);
       place([-1.36, 1.34].flatMap((dz) => [tube(0.36, w + 0.17, "x", 0, 0.36, dz, 36)]), dark, x, z);
       place([-1.36, 1.34].flatMap((dz) => [tube(0.2, w + 0.23, "x", 0, 0.36, dz, 24)]), steel, x, z);
       // the car faces away, the way you are walking, so its tail lights look back at you
@@ -455,7 +499,7 @@ export function mountSpace(o: Opts): SpaceScene {
   // --- the terrace: a table set for the family, and the sunrise ---
   build(new THREE.PlaneGeometry(52, 4.6), wallMat("#f7cf98", [], none(), 4.6, 0.34), 0, 2.3, BACK_Z);
   {
-    const z = BACK_Z + 3.1, wood = solidMat("#9a5a33"), k = portrait ? 0.72 : 1;
+    const z = BACK_Z + 3.1, wood = solidMat("#9a5a33", 0, 0.8), k = portrait ? 0.72 : 1;
     place([box(3 * k, 0.08, 1.15, 0, 0.8, 0), ...[-1, 1].flatMap((a) => [-1, 1].map((b) => box(0.09, 0.78, 0.09, a * 1.36 * k, 0.39, b * 0.46)))], wood, 0, z);
     const chairs = [-0.8, 0, 0.8].flatMap((a) => [-1, 1].map((b) => [a * k * 1.15, b] as const));
     ["#b4532a", "#2f4f86", "#d79a35"].forEach((color, i) =>
@@ -467,7 +511,7 @@ export function mountSpace(o: Opts): SpaceScene {
     ground(3.2 * k, 2.6, 0, z);
   }
 
-  const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(130, 190)), keep(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FLOOR_FRAG, uniforms: day, transparent: true, depthWrite: false })));
+  const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(130, 190)), keep(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FLOOR_FRAG, uniforms: { ...day, uWall: { value: rooms.map((r) => new THREE.Color(r.wall)) } }, transparent: true, depthWrite: false })));
   floor.rotation.x = -Math.PI / 2;
   floor.position.z = -65;
   floor.renderOrder = 5;
@@ -495,7 +539,7 @@ export function mountSpace(o: Opts): SpaceScene {
       g.textAlign = "center";
       g.textBaseline = "middle";
       let size = h * 0.74;
-      do { g.font = `700 ${size}px ${o.font}`; size *= 0.95; } while (g.measureText(r.name).width > w * 0.96);
+      do { g.font = `800 condensed ${size}px ${o.font}`; size *= 0.95; } while (g.measureText(r.name).width > w * 0.96);
       g.fillText(r.name, w / 2, h / 2);
     }, DOOR * 2.1, DOOR * 0.38, DOOR_H + (H - DOOR_H) * 0.48, FACADE_Z - k * LEN + THICK / 2 + 0.02),
   );
@@ -582,6 +626,7 @@ export function mountSpace(o: Opts): SpaceScene {
 
   // --- the walk ---
   const eye = new THREE.Vector3(), look = new THREE.Vector3();
+  let doorway = 0, dawn = 0;
   const path = (u: number) => {
     const enter = inOut(clamp(u / ENTER, 0, 1));
     const r = clamp((u - ENTER) / PER_ROOM, 0, N + TERRACE);
@@ -591,6 +636,7 @@ export function mountSpace(o: Opts): SpaceScene {
     const z = u < ENTER ? lerp(portrait ? 14.5 : 12.8, start, enter) : start - (r - inRoom * Math.sin(f * Math.PI * 2) * 0.055) * LEN;
     const turn = u < ENTER ? 0 : inRoom * Math.sin(f * Math.PI * 2); // look at what stands in the room, then at the cards
     const alt = k % 2 ? -1 : 1;
+    doorway = u < ENTER ? 0 : inRoom * Math.pow(Math.abs(Math.cos(f * Math.PI)), 5);
     const yaw = turn * alt * (portrait ? 0.62 : 0.36);
     eye.set(turn * alt * (portrait ? 0.7 : 1.1), lerp(2.6, EYE, enter), z);
     look.set(eye.x - Math.sin(yaw) * 10, lerp(2.7, 2, enter) + (k === N ? 0.25 * smooth(0, TERRACE, f) : 0), z - Math.cos(yaw) * 10);
@@ -621,9 +667,20 @@ export function mountSpace(o: Opts): SpaceScene {
 
     path(walk);
     setHour(clamp(walk / (ENTER + (N + TERRACE) * PER_ROOM), 0, 1));
+    // the first seconds: the sun comes up behind the house
+    if (notified && dawn < 1) dawn = walk > 0.3 ? 1 : Math.min(1, dawn + dt / 3.2);
+    const risen = dawn * dawn * (3 - 2 * dawn);
+    day.uSun.value.y *= lerp(0.45, 1, risen);
+    day.uExpo.value = lerp(0.5, 1, risen);
+    day.uTime.value = now / 1000;
     sway.x = lerp(sway.x, at.inside ? ptr.x : 0, k(3));
     sway.y = lerp(sway.y, at.inside ? ptr.y : 0, k(3));
     camera.position.copy(eye);
+    // the lens opens as you pass through a door and tightens on what stands in the room; standing still, you still breathe
+    const fov = lens + (doorway * 7 - 1.5 * smooth(ENTER * 0.7, ENTER, walk)) * (1 - focusAmt);
+    if (Math.abs(fov - camera.fov) > 0.01) camera.fov = fov;
+    camera.position.x += Math.sin(now / 2900) * 0.03;
+    camera.position.y += Math.sin(now / 2100) * 0.018;
     camera.lookAt(look);
     const loose = 1 - focusAmt * 0.75;
     camera.rotateY(-sway.x * 0.05 * loose);
@@ -642,7 +699,7 @@ export function mountSpace(o: Opts): SpaceScene {
     if (focusAmt > 0.001) { camera.position.lerp(vB, e); camera.quaternion.slerp(qFocus, e); }
     // the ring sits beside the headline on a wide screen and above it on a phone; a card you step up to makes room for its words
     const off = 1 - smooth(0.05, 0.75, walk / ENTER);
-    camera.setViewOffset(W, Hh, portrait ? 0 : W * (-0.24 * off + 0.2 * e), portrait ? Hh * ((Hh < 740 ? 0.27 : 0.19) * off + 0.2 * e) : 0, W, Hh);
+    camera.setViewOffset(W, Hh, portrait ? 0 : W * (-0.24 * off + 0.2 * e), portrait ? Hh * ((Hh < 740 ? 0.3 : 0.2) * off + 0.2 * e) : 0, W, Hh);
     camera.updateMatrixWorld();
 
     // the ring opens and its cards fly ahead through the doors, farthest rooms first
