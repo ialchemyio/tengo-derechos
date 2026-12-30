@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, Volume2, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { playAlone } from "@/lib/player";
-import "./read-aloud.css";
 
 const COPY = {
   es: { listen: "Escuchar todo", step: { paso: "Paso", punto: "Punto" }, of: "de", intro: "Introducción", end: "Aviso", pause: "Pausar", resume: "Seguir", prev: "Anterior", next: "Siguiente", stop: "Cerrar el audio", bar: "Lectura en voz alta", fail: "No se pudo cargar el audio. Revisa tu conexión." },

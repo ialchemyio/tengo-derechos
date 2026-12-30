@@ -131,3 +131,18 @@ body::before {
   }
   .heartbeat { animation: none !important; }
 }
+
+/* read-aloud player (components/ReadAloud.tsx). Here and not in its own file: a separate one is preloaded, unused, by every page that links to a guide. */
+.aloud__start { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.aloud__start:hover { filter: brightness(1.15); }
+.aloud__start svg { width: 22px; }
+.aloud__start span { font-weight: 500; font-variant-numeric: tabular-nums; opacity: .85; }
+.aloud p { margin-top: 8px; font-weight: 600; color: #a42a1c; }
+.aloud__bar { position: fixed; z-index: 40; left: 50%; translate: -50% 0; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; width: min(400px, calc(100vw - 24px)); padding: 6px; border-radius: 10px; background: #1f2c44; color: #fff6ea; box-shadow: 0 10px 34px rgb(20 26 44 / .38); }
+:root:has(.cookie-notice) .aloud__bar { bottom: 112px; }
+.aloud__bar button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; cursor: pointer; }
+.aloud__bar button:hover { background: rgb(255 255 255 / .12); }
+.aloud__bar button:disabled { opacity: .35; cursor: default; }
+.aloud__bar button:focus-visible { outline: 3px solid #f2b84b; outline-offset: -3px; }
+.aloud__bar span { flex: 1; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-reading] { box-shadow: 0 0 0 4px #f2b84b !important; }

@@ -1,5 +1,29 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (voices, share links): the guides are read aloud; every page has its own share preview
+**STATE** Pushed to `main` on the owner's yes. To undo, go back to `dce783b`.
+
+**WHAT**
+- Share previews: `pageMetadata` in `lib/seo.ts` gives every page its own title, description, link and picture. `scripts/check-canonicals.mjs` now checks them too.
+- Audio: 142 recordings (19 minutes, 6.9 MB, loaded only when played) of all 4 guides and 5 rights topics, es and en, plus each "what you may say" phrase. "Escuchar todo" (`components/ReadAloud.tsx`) reads the page, outlines the current step, never starts by itself, and only one sound plays at a time (`lib/player.ts`). The walk and the share pages play whole steps.
+- The macOS voices, `generate-audio.mjs` and its hand-copied phrase list are gone. Pages that describe the audio say it is an AI voice no attorney has heard.
+
+**WHY** Pages shared on WhatsApp showed the home page's title and link. The owner wanted a more comforting voice for every guide.
+
+**VOICES** Designed in VoiceStudio (OmniVoice), not copies of a person: `scripts/voices/es.wav`, `en.wav`. The owner's reel-voices were not used because the site offers its audio under CC BY-SA and those come from Higgsfield presets.
+
+**WHEN THE WORDS CHANGE** `npm run audio:check` fails. Open VoiceStudio, run `npm run audio` (about 25 s a clip, only changed clips), then delete the unused files the check lists.
+
+**VERIFIED** Speech recognition heard all 142 word for word. `scripts/check-player.mjs`: 18 pages, phone and desktop, all pass. `check-space.mjs` all pass, sitemap 90 of 90, tsc and eslint clean. UNVERIFIED: how the voices feel to a native listener, real phones, Safari, WhatsApp's real preview.
+
+**TRAPS** The voice sometimes repeats a phrase or adds a word; a 95% match let ten such clips through, so the match is exact. Two recorders at once slow each other to a crawl.
+
+**OPEN** Audio needs a connection (the text works offline). `NEXT_PUBLIC_PWA_AUDIO=1` would save it but is untested on iPhones.
+
+**NEXT** Have a native Spanish speaker listen to the four guides.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (still opening): every word on the first screen is readable
 **WHAT** Branch `still-cards`. The still cards (shown while the 3D loads, and always without 3D) are now steps 2, 3 and 4 side by side below the "Esta es tu casa" sign, where the 3D ring stands (`components/space.css`, `components/Space.tsx`). The phone headline is sized to its longest line, and the opening carries `lang={locale}`. The 3D scene is unchanged.
 
@@ -21,7 +45,6 @@
 **VERIFIED** Node 22 build, tsc, eslint. The check, run on the built site: 90 of 90 sitemap URLs correct, invite pages included (live site before: 3 of 88). Repeat after a deploy with `node scripts/check-canonicals.mjs https://tengoderechos.org`.
 
 **OPEN**
-- `og:url` (and the share title) has the same inherited-home-page problem on most pages. Not changed here because it alters share previews.
 - `/resources/submit` and `/es/resources/submit` are in the sitemap but marked noindex. Pick one.
 - `/` redirects to `/es` unless the visitor has the English cookie or `?lang=en`, so search engines can't reach the English home page at its canonical URL.
 
