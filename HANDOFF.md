@@ -1,7 +1,7 @@
 # Handoff (newest on top)
 
 ## 2026-12-30: every page is its own canonical
-**WHAT** On branch `claude/charming-hertz-c2f368`, not merged or deployed; it includes `main` up to `d959f51` (plaza). `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
+**WHAT** Live since 2026-12-30 (`fe57804`); on the live site 90 of 90 sitemap URLs are correct. `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
 
 **WHY** Pages inherited `canonical: "/"` from the root layout, telling Google they were copies of the home page.
 
@@ -12,7 +12,7 @@
 - `/resources/submit` and `/es/resources/submit` are in the sitemap but marked noindex. Pick one.
 - `/` redirects to `/es` unless the visitor has the English cookie or `?lang=en`, so search engines can't reach the English home page at its canonical URL.
 
-**NEXT** With the owner's yes, merge to `main` (which deploys), then run the check on the live site.
+**NEXT** Give each page its own title and link in share previews. TRAP: for about a minute after a push, old and new versions both answer and a request can time out (504); wait before judging a live check.
 
 **CONFLICTS** None.
 
