@@ -2,7 +2,8 @@
 .space { --navy: #14203c; --ink: #1f2c44; --paper: #fdf6e9; --ease: cubic-bezier(.16, 1, .3, 1); --lift: 0px; --edge: max(24px, calc((100% - 1240px) / 2)); position: relative; margin-top: -61px; background: var(--navy); }
 [data-space] .space { height: calc((var(--walk) + 1) * 100svh); }
 .space__stage { position: relative; min-height: 100svh; overflow: hidden; display: grid; color: var(--paper);
-  background: linear-gradient(#14203c, #5a3a55 34%, #d8724c 52%, #8a4632 52.2%, #4a2a2c); }
+  /* the same square as a picture: what you see until the 3D is ready, and all you see when there is none */
+  background: #3a2434 url("/photos/plaza-wide.webp") center / cover; }
 [data-space] .space__stage { position: sticky; top: 0; height: 100svh; }
 .space__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; opacity: 0; transition: opacity 1.1s; }
 .is-ready .space__canvas { opacity: 1; }
@@ -11,6 +12,9 @@
 :root:has(.cookie-notice) .space { --lift: 64px; }
 :root:has(.cookie-notice) .saved-pill { display: none; }
 :root:has(.space) .saved-pill { top: 76px; bottom: auto; }
+
+/* the offer to install waits until the walk is over: it would sit on the buttons */
+:root:not([data-past]):has(.space) .install-pill { display: none; }
 
 /* the header belongs to the picture while the walk is on screen (html[data-past] is set once it has gone) */
 :root:not([data-past]):has(.space) .site-header { border-color: transparent; background: none; backdrop-filter: none; }
@@ -63,6 +67,9 @@
 .space__stage.is-titled::after { opacity: 1; }
 .space__room, .space__end { position: absolute; z-index: 4; left: var(--edge); right: var(--edge); bottom: calc(112px + var(--lift)); display: flex; align-items: end; justify-content: space-between; gap: 18px 40px; color: var(--paper); opacity: 0; visibility: hidden; translate: 0 34px; pointer-events: none; }
 .space__room.is-on, .space__end.is-on { opacity: 1; visibility: visible; translate: 0 0; }
+.space__end div { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+.space__arrived { display: inline-block; margin-bottom: 18px; padding: 8px 14px; background: var(--paper); color: var(--ink); font-weight: 700; }
+.space__intro .space__arrived { margin-top: 0; font-size: 1rem; }
 .space__room a, .space__room button, .space__end a { pointer-events: auto; }
 .space__room h2, .space__end p { font-family: var(--font-archivo), Arial, sans-serif; font-size: clamp(3.2rem, 6.6vw, 6.6rem); font-weight: 800; font-stretch: 75%; line-height: .92; word-spacing: .06em; }
 .space__room div { display: flex; align-items: center; gap: 26px; flex-shrink: 0; }
@@ -105,6 +112,7 @@
 .space__keys > :hover { background: #f3e2c8; }
 .space__keys > :focus-visible { outline-offset: -4px; }
 
+@media (max-width: 860px) and (orientation: portrait) { .space__stage { background-image: url("/photos/plaza-tall.webp"); } }
 @media (max-width: 860px) {
   .space { --edge: 20px; }
   :root:has(.cookie-notice) .space { --lift: 92px; }

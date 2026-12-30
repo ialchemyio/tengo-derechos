@@ -24,7 +24,8 @@ if (!url) {
 }
 let failed = 0;
 const say = (ok, name, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? "  " + detail : ""}`); };
-const b = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--use-angle=" + (process.platform === "darwin" ? "metal" : "default"), "--ignore-gpu-blocklist", "--hide-scrollbars", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"] });
+// Without a real screen size headless Chrome says 800x600, and lib/device-tier.ts then serves every "desktop" the phone scene.
+const b = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--use-angle=" + (process.platform === "darwin" ? "metal" : "default"), "--ignore-gpu-blocklist", "--hide-scrollbars", "--screen-info={1728x1117}", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"] });
 
 async function open(w, h, { path = "/es", reduce = false, dpr, fresh = false } = {}) {
   const phone = w < 600, p = await (await b.createBrowserContext()).newPage();
@@ -98,7 +99,7 @@ async function walkThrough(name, w, h) {
     await p.keyboard.press("Escape"); await wait(900); await quality(p, `${name} in a room`);
     // a card picked from the entrance ring walks you to its room and opens there
     await to(p, 0); await wait(1600);
-    if (name === "phone") await p.touchscreen.tap(w * 0.5, h * 0.3); else await p.mouse.click(w * 0.74, h * 0.5);
+    if (name === "phone") await p.touchscreen.tap(w * 0.44, h * 0.36); else await p.mouse.click(w * 0.74, h * 0.6);
     say(await p.waitForSelector(".space__panel.is-on", { timeout: 7000 }).then(() => true, () => false), `${name}: a card from the ring opens in its room`);
     await p.keyboard.press("Escape");
     await p.evaluate(() => document.querySelector("#guias").scrollIntoView()); await wait(700);
@@ -137,6 +138,21 @@ async function firstVisit(w, h) {
   say(/^rgb\(/.test(paper), `${w}x${h}: step panel stands on solid paper`, paper);
   await sheet(f, `proof/sheet-size-${w}x${h}.jpg`, 3, w > h ? 640 : 360); await p.close();
 }
+async function invite(name, w, h, path, lang) {
+  const p = await open(w, h, { path, reduce: true }); await wait(400);
+  say(!!(await p.$(".space__arrived")), `${name}: an invited person is greeted`);
+  say((await p.$eval("html", (e) => e.lang)) === lang || (await p.$eval("#invite-title", (e) => e.textContent)).startsWith(lang === "es" ? "Trae" : "Bring"), `${name}: opens in ${lang}`);
+  const link = () => p.$eval(".invite__send a", (a) => new URL(a.href).searchParams.get("text"));
+  const before = await link(); await p.evaluate(() => document.querySelectorAll(".invite input")[2].click()); await wait(100); const after = await link();
+  say(before !== after && after === (await p.$eval(".invite__note p", (e) => e.textContent)).replace(/ (?=tengoderechos)/, " https://"), `${name}: the message sent is the message shown`, after.slice(-40));
+  await p.evaluate(() => document.querySelector("#invita").scrollIntoView()); await wait(300); await snap(p, `invite-${name}`);
+  await quality(p, `${name} invite`);
+  await p.goto(url + (lang === "es" ? "/es/invite" : "/invite"), { waitUntil: "load" }); await quality(p, `${name} sign`);
+  await p.screenshot({ path: `proof/sign-${name}.jpg`, type: "jpeg", quality: 84, fullPage: true });
+  if (w > 600) { await p.pdf({ path: `proof/sign-${name}.pdf`, format: "letter", printBackground: true, preferCSSPageSize: false }); }
+  say(!p.problems.length, `${name} invite: clean console`, p.problems.slice(0, 2).join(" | "));
+  await p.close();
+}
 async function shareImage() {
   const r = await fetch(url + "/api/og?locale=es").catch(() => null), size = r ? (await r.arrayBuffer().catch(() => new ArrayBuffer(0))).byteLength : 0;
   say(r?.status === 200 && r.headers.get("content-type") === "image/png" && size > 10_000, "share image is drawn", `${Math.round(size / 1024)} KB`);
@@ -146,11 +162,12 @@ async function smooth() {
   await p.waitForSelector(".space__stage.is-ready", { timeout: 20000 }); await wait(800);
   const r = await p.evaluate(() => new Promise((res) => { const H = document.querySelector(".space").offsetHeight - innerHeight, T = 12000, t0 = performance.now(); let last = t0; const d = []; const f = (t) => { d.push(t - last); last = t; const k = (t - t0) / T; scrollTo({ top: H * Math.min(1, k), behavior: "instant" }); if (k < 1) requestAnimationFrame(f); else { d.sort((a, b) => a - b); res({ n: d.length, p50: d[d.length >> 1], p95: d[Math.floor(d.length * 0.95)], worst: d.at(-1), px: document.querySelector(".space__canvas").width }); } }; requestAnimationFrame(f); }));
   say(r.p95 < 20, "smooth: 95% of frames under 20 ms on this computer", `median ${r.p50.toFixed(1)}  p95 ${r.p95.toFixed(1)}  worst ${r.worst.toFixed(1)}  frames ${r.n}  canvas ${r.px}px wide`);
+  say(r.px === 3024, "smooth: that was the full desktop scene", `${r.px}px`);
   await p.close();
 }
 try {
   if (!arg("shots")) await smooth(); // alone, so nothing else is using the GPU
-  await Promise.all([walkThrough("desktop", 1440, 900), walkThrough("phone", 390, 844), ...(arg("shots") ? [] : [shareImage(), still("desktop", 1440, 900, "/es"), still("phone", 390, 844, "/es"), still("desktop-en", 1440, 900, "/"), firstVisit(390, 844), firstVisit(360, 640), firstVisit(1440, 900), firstVisit(844, 390), firstVisit(768, 1024), firstVisit(1100, 760)])]);
+  await Promise.all([walkThrough("desktop", 1440, 900), walkThrough("phone", 390, 844), ...(arg("shots") ? [] : [shareImage(), invite("desktop-en", 1440, 900, "/?lang=en&i=1", "en"), invite("phone-es", 390, 844, "/es?i=1", "es"), still("desktop", 1440, 900, "/es"), still("phone", 390, 844, "/es"), still("desktop-en", 1440, 900, "/"), firstVisit(390, 844), firstVisit(360, 640), firstVisit(1440, 900), firstVisit(844, 390), firstVisit(768, 1024), firstVisit(1100, 760)])]);
 } catch (e) { say(false, "check stopped", e.message); }
 await b.close(); server?.kill();
 console.log(failed ? `\n${failed} FAILED` : "\nAll passed. Look at proof/sheet-*.jpg and proof/page-*.jpg. Real phones are still untested.");

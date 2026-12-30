@@ -82,6 +82,20 @@ export const baseMetadata: Metadata = {
   },
 };
 
+/** What an invitation looks like in WhatsApp: the square, in the reader's language. */
+export function homeCard(locale: Locale): Metadata {
+  const es = locale === "es";
+  const title = es ? "Pasa, estás en tu casa" : "Come in, you are welcome here";
+  const description = es
+    ? "Qué hacer y qué decir, paso por paso. Gratis, en español e inglés."
+    : "What to do and what to say, step by step. Free, in English and Spanish.";
+  const images = [{ url: `${siteUrl}/photos/plaza-card-${locale}.jpg`, width: 1200, height: 630, alt: es ? "Una plaza al amanecer frente a una casa con la puerta abierta" : "A small square at sunrise in front of a house with its door open" }];
+  return {
+    openGraph: { type: "website", title, description, url: es ? `${siteUrl}/es` : siteUrl, siteName: orgName, locale: es ? "es_US" : "en_US", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
 export function pageMetadata({
   title,
   description,

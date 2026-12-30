@@ -4,7 +4,7 @@
 // All words are real HTML over the canvas. Without WebGL, with reduced motion or Save-Data, or if the browser drops
 // the 3D, the walk is removed (html[data-space]) and the page is the headline, still cards and every guide below.
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ShieldAlert, X } from "lucide-react";
 import { AudioButton } from "./AudioButton";
@@ -16,16 +16,20 @@ import "./space.css";
 
 const COPY = {
   es: {
-    walk: "Recorrer la casa", skip: "Ver las guías", step: "Paso a paso", full: "Guía completa", say: "Puedes decir",
+    welcome: ["Esta es", "tu casa"], walk: "Pasa, estás en tu casa", skip: "Ver las guías", step: "Paso a paso", full: "Guía completa", say: "Puedes decir",
     dont: "Evita", listen: "Escuchar", of: "de", prev: "Paso anterior", next: "Paso siguiente", close: "Cerrar", view: "Ver",
-    rooms: "Situaciones", room: "Situación", end: "Que toda tu familia lo sepa.",
+    rooms: "Situaciones", room: "Situación", end: "Siempre hay lugar para uno más.", invite: "Invita a alguien", arrived: "Alguien te guardó un lugar",
   },
   en: {
-    walk: "Walk through the house", skip: "See the guides", step: "Step by step", full: "Full guide", say: "You may say",
+    welcome: ["You are", "welcome here"], walk: "Come inside", skip: "See the guides", step: "Step by step", full: "Full guide", say: "You may say",
     dont: "Avoid", listen: "Listen", of: "of", prev: "Previous step", next: "Next step", close: "Close", view: "View",
-    rooms: "Situations", room: "Situation", end: "Make sure your whole family knows.",
+    rooms: "Situations", room: "Situation", end: "There is always room for one more.", invite: "Invite someone", arrived: "Someone saved you a seat",
   },
 } as const;
+
+// An invitation link ends in ?i=1. It says nothing about who sent it or who opened it.
+const never = () => () => {};
+const invited = () => new URLSearchParams(location.search).get("i") === "1";
 
 type Props = {
   locale: Locale;
@@ -51,6 +55,7 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
   const [failed, setFailed] = useState(false);
   const [room, setRoom] = useState(-2);
   const [focus, setFocus] = useState<SpaceCard | null>(null);
+  const arrived = useSyncExternalStore(never, invited, () => false);
   const on = tier > 0 && !failed;
 
   const goTo = useCallback((walk: number) => {
@@ -73,7 +78,7 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
       .then(([{ mountSpace }]) => {
         if (off || !canvas.current) return;
         scene.current = mountSpace({
-          canvas: canvas.current, tier, rooms, font, logo: "/icons/icon-1024-transparent.png", sayLabel: t.say,
+          canvas: canvas.current, tier, rooms, font, logo: "/icons/icon-1024-transparent.png", sayLabel: t.say, welcome: [...t.welcome],
           getWalk: () => {
             const el = track.current, s = stage.current;
             return el && s ? Math.max(0, -el.getBoundingClientRect().top / s.offsetHeight) : 0;
@@ -156,6 +161,7 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
         {on && <span ref={tag} className="space__tag" aria-hidden="true"><span>{t.view}</span></span>}
 
         <div className={`space__intro ${room === -2 ? "" : "is-past"}`}>
+          {arrived && <p className="space__arrived">{t.arrived}</p>}
           <h1 id="hero-title">{headline.split(/(?<=\.) /).map((line, i) => <span key={line}>{i ? " " : ""}{line}</span>)}</h1>
           <p>{sentence}</p>
           <div className="space__cta">
@@ -180,7 +186,10 @@ export function Space({ locale, rooms, headline, sentence, help, plan }: Props) 
 
             <div className={`space__end ${room === rooms.length ? "is-on" : ""}`}>
               <p>{t.end}</p>
-              <Link className="btn btn--paper" href={plan.href}>{plan.label}</Link>
+              <div>
+                <a className="btn btn--paper" href="#invita">{t.invite}</a>
+                <Link className="btn btn--line" href={plan.href}>{plan.label}</Link>
+              </div>
             </div>
 
             <nav className={`space__guide ${room > -2 && room < rooms.length && !open ? "is-on" : ""}`} aria-label={t.rooms}>

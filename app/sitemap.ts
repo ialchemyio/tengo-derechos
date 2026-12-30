@@ -33,6 +33,7 @@ const enRoutes = [
   "/impact",
   "/embed",
   "/prepare",
+  "/invite",
   "/disclaimer",
   "/terms",
 ];

@@ -1,22 +1,35 @@
 # Handoff (newest on top)
 
 ## 2026-12-30: every page is its own canonical
-**WHAT** On branch `claude/charming-hertz-c2f368`, not merged or deployed. `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
+**WHAT** On branch `claude/charming-hertz-c2f368`, not merged or deployed; it includes `main` up to `d959f51` (plaza). `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
 
 **WHY** Pages inherited `canonical: "/"` from the root layout, telling Google they were copies of the home page.
 
-**VERIFIED** Node 22 build, tsc, eslint. The check, run on the built site: 88 of 88 sitemap URLs correct (live site before: 3 of 88). Repeat after a deploy with `node scripts/check-canonicals.mjs https://tengoderechos.org`.
-
-**MERGING WITH `plaza`** `app/page.tsx`, `app/es/page.tsx` and this file will conflict; `lib/seo.ts` and `app/sitemap.ts` merge cleanly.
-- `app/page.tsx`: keep both, `export const metadata = { ...homeCard("en"), alternates: languageAlternates("/") };`. Taking only plaza's side leaves the English home page with no canonical.
-- `app/es/page.tsx`: take plaza's side.
+**VERIFIED** Node 22 build, tsc, eslint. The check, run on the built site: 90 of 90 sitemap URLs correct, invite pages included (live site before: 3 of 88). Repeat after a deploy with `node scripts/check-canonicals.mjs https://tengoderechos.org`.
 
 **OPEN**
 - `og:url` (and the share title) has the same inherited-home-page problem on most pages. Not changed here because it alters share previews.
 - `/resources/submit` and `/es/resources/submit` are in the sitemap but marked noindex. Pick one.
-- `/` redirects to `/es` unless the visitor has the English cookie, so search engines can't reach the English home page at its canonical URL.
+- `/` redirects to `/es` unless the visitor has the English cookie or `?lang=en`, so search engines can't reach the English home page at its canonical URL.
 
-**NEXT** Merge after `plaza`, rerun the check, then deploy with the owner's yes.
+**NEXT** With the owner's yes, merge to `main` (which deploys), then run the check on the live site.
+
+**CONFLICTS** None.
+
+## 2026-12-30 (plaza): a square around the house, and a way to invite people
+**STATE** Merged to `main` and pushed on the owner's yes. To undo, go back to `21bc8c3`.
+
+**WHAT** The home page walk now starts in a plaza: mission-style front, church next door, fountain, trees, paper banners (`lib/space-plaza.ts`). The patrol car and hospital bed were rebuilt, with bedside flowers and a teddy bear (`lib/space-props.ts`). "Trae a alguien contigo" on the home page sends an invitation by WhatsApp, text or copy (`components/Invite.tsx`); `/es/invite` and `/invite` are a printable bilingual sign with a QR code. `?i=1` greets an invited person. `/?lang=en` opens English without being sent to Spanish. New link-preview pictures. Every look keyword is judged in `LOOK_KEYWORDS.md`.
+
+**WHY** Owner asked for an extreme polish, a plaza or church-next-door feeling, and a way for people to invite others; then for a better patrol car and bed, flowers and a bear.
+
+**VERIFIED** `node scripts/check-space.mjs --url=http://localhost:3420`: 80 of 80, 95% of frames within 16.7 ms on an M4 Mac, first load 0.78 MB desktop and 0.95 MB phone. Guide pages all pass. tsc and eslint clean. Sign prints on one page (Letter and A4). UNVERIFIED: real phones, Safari, Firefox, WhatsApp's real preview, the text-message link.
+
+**TRAP** Headless Chrome reports an 800x600 screen, so earlier "desktop" checks got the phone version of the scene. The check now sets a real screen size and fails if the full scene isn't used.
+
+**FOUND** (fixed by the entry above) About 55 live pages (e.g. `/es/prepare`) name the home page as their canonical URL, which tells Google not to list them separately.
+
+**NEXT** Open the live site on a real phone and send one real WhatsApp invitation.
 
 **CONFLICTS** None.
 
