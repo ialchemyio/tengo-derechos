@@ -1,5 +1,22 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (plaza): a square around the house, and a way to invite people
+**STATE** Merged to `main` and pushed on the owner's yes. To undo, go back to `21bc8c3`.
+
+**WHAT** The home page walk now starts in a plaza: mission-style front, church next door, fountain, trees, paper banners (`lib/space-plaza.ts`). The patrol car and hospital bed were rebuilt, with bedside flowers and a teddy bear (`lib/space-props.ts`). "Trae a alguien contigo" on the home page sends an invitation by WhatsApp, text or copy (`components/Invite.tsx`); `/es/invite` and `/invite` are a printable bilingual sign with a QR code. `?i=1` greets an invited person. `/?lang=en` opens English without being sent to Spanish. New link-preview pictures. Every look keyword is judged in `LOOK_KEYWORDS.md`.
+
+**WHY** Owner asked for an extreme polish, a plaza or church-next-door feeling, and a way for people to invite others; then for a better patrol car and bed, flowers and a bear.
+
+**VERIFIED** `node scripts/check-space.mjs --url=http://localhost:3420`: 80 of 80, 95% of frames within 16.7 ms on an M4 Mac, first load 0.78 MB desktop and 0.95 MB phone. Guide pages all pass. tsc and eslint clean. Sign prints on one page (Letter and A4). UNVERIFIED: real phones, Safari, Firefox, WhatsApp's real preview, the text-message link.
+
+**TRAP** Headless Chrome reports an 800x600 screen, so earlier "desktop" checks got the phone version of the scene. The check now sets a real screen size and fails if the full scene isn't used.
+
+**FOUND, NOT FIXED** About 55 live pages (e.g. `/es/prepare`) name the home page as their canonical URL, which tells Google not to list them separately.
+
+**NEXT** Open the live site on a real phone and send one real WhatsApp invitation.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (last of the day): saved guides refresh on every deploy
 **WHAT** `app/sw.js/route.ts`: the offline cache version now falls back to the build time when `NEXT_PUBLIC_BUILD_ID` is missing or "local" (the Dockerfile default, which is what production was using). The guide pages below are live too (`5ea95cc`).
 
