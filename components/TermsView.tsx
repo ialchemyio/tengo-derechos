@@ -24,13 +24,13 @@ const COPY: Record<
         h: "What this site is",
         body: [
           "Tengo Derechos is a free, bilingual (English + Spanish) civic-information project. It explains constitutional and statutory rights that apply during ICE encounters, police stops, Border Patrol stops, and emergency medical care. It also lists community resources and accepts voluntary donations.",
-          "We are operating as a fiscally-sponsored project pending 501(c)(3) determination. Donations are accepted on a 'donation pending charitable status' basis; we will provide an updated tax-deductibility statement once final determination is issued.",
+          "We are in the process of obtaining nonprofit (501(c)(3)) status. Until that is confirmed, donations may not be tax-deductible.",
         ],
       },
       {
         h: "This is not legal advice",
         body: [
-          "Every guide on this site is general civic education. It is not legal advice and does not create an attorney-client relationship. We work with licensed attorneys to review guides for accuracy, but the right action in your specific situation depends on facts only you and your lawyer know. If you need legal advice, contact a licensed attorney in your state. Free and low-cost options are listed in the resources directory.",
+          "Every guide on this site is general civic education. It is not legal advice and does not create an attorney-client relationship. No attorney has reviewed these guides yet; each guide shows its review status and its sources. The right action in your specific situation depends on facts only you and your lawyer know. If you need legal advice, contact a licensed attorney in your state. Free and low-cost options are listed in the resources directory.",
           "We do not guarantee outcomes. A correct invocation of your rights does not guarantee that a government agent will respect them in the moment. Document what happened (date, badge number, witnesses) and consult counsel afterward.",
         ],
       },
@@ -51,8 +51,8 @@ const COPY: Record<
       {
         h: "AI-generated and AI-indexed content",
         body: [
-          "Some content drafts are produced with AI assistance and then reviewed by humans and attorneys before publication. We mark each guide with its review status and last-reviewed date. Reviewing attorneys are listed by initials, bar state, and specialty on /about/methodology.",
-          "We deliberately allow major AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.) to index our public content so that when users ask those tools rights-related questions, they can quote our verified guides. The AI assistant is responsible for accurately representing what we said. We are not responsible for AI hallucinations.",
+          "Some content drafts are produced with AI assistance. No attorney has reviewed the guides yet. Each guide shows its review status and the date it was last updated, and that status will change only when a named, licensed attorney signs off.",
+          "We deliberately allow major AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.) to index our public content so that when users ask those tools rights-related questions, they can quote our guides. The AI assistant is responsible for accurately representing what we said. We are not responsible for AI hallucinations.",
         ],
       },
       {
@@ -68,7 +68,7 @@ const COPY: Record<
       {
         h: "No subscriptions, no upsells, no hidden fees",
         body: [
-          "We do not sell a product, do not run a subscription, and do not have premium tiers. The only recurring charge on this site is a monthly donation, and only if you explicitly check that box. There is no setup fee, no platform fee, no convenience fee. Stripe charges processing fees out of the donation; we publish a current 'Stripe net' note on the donate page so you know the approximate net.",
+          "We do not sell a product, do not run a subscription, and do not have premium tiers. The only recurring charge on this site is a monthly donation, and only if you explicitly check that box. There is no setup fee, no platform fee, no convenience fee. Stripe charges processing fees out of the donation.",
         ],
       },
       {
@@ -127,13 +127,13 @@ const COPY: Record<
         h: "Qué es este sitio",
         body: [
           "Tengo Derechos es un proyecto gratuito y bilingüe (inglés + español) de información cívica. Explica derechos constitucionales y legales aplicables en encuentros con ICE, paradas policiales, paradas de la Patrulla Fronteriza y atención médica de emergencia. También lista recursos comunitarios y acepta donaciones voluntarias.",
-          "Operamos como un proyecto con patrocinador fiscal mientras esperamos la determinación 501(c)(3). Las donaciones se aceptan con la nota 'estado caritativo pendiente'; emitiremos un comprobante actualizado de deducibilidad cuando se emita la determinación final.",
+          "Estamos en proceso de obtener el estatus de organización sin fines de lucro (501(c)(3)). Hasta que se confirme, las donaciones podrían no ser deducibles de impuestos.",
         ],
       },
       {
         h: "Esto NO es asesoría legal",
         body: [
-          "Cada guía es educación cívica general. No es asesoría legal y no crea una relación abogado-cliente. Trabajamos con abogados con licencia que revisan las guías para verificar exactitud, pero la acción correcta en tu situación específica depende de hechos que solo tú y tu abogado conocen. Si necesitas asesoría legal, contacta a un abogado con licencia en tu estado. En el directorio de recursos hay opciones gratuitas y de bajo costo.",
+          "Cada guía es educación cívica general. No es asesoría legal y no crea una relación abogado-cliente. Ningún abogado ha revisado estas guías todavía; cada una muestra su estado de revisión y sus fuentes. La acción correcta en tu situación específica depende de hechos que solo tú y tu abogado conocen. Si necesitas asesoría legal, contacta a un abogado con licencia en tu estado. En el directorio de recursos hay opciones gratuitas y de bajo costo.",
           "No garantizamos resultados. Invocar correctamente tus derechos no garantiza que un agente del gobierno los respete en el momento. Documenta lo que ocurrió (fecha, número de placa, testigos) y consulta con un abogado después.",
         ],
       },
@@ -154,8 +154,8 @@ const COPY: Record<
       {
         h: "Contenido generado e indexado por IA",
         body: [
-          "Algunos borradores se elaboran con asistencia de IA y luego son revisados por humanos y abogados antes de publicarse. Cada guía indica su estado de revisión y la fecha de la última revisión. Los abogados revisores aparecen con iniciales, estado de licencia y especialidad en /es/about/methodology.",
-          "Permitimos deliberadamente que los principales asistentes de IA (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.) indexen nuestro contenido público para que, cuando una persona haga preguntas sobre sus derechos, puedan citar nuestras guías verificadas. El asistente de IA es responsable de representar con precisión lo que dijimos. No somos responsables de alucinaciones de IA.",
+          "Algunos borradores se elaboran con asistencia de IA. Ningún abogado ha revisado las guías todavía. Cada guía indica su estado de revisión y la fecha de su última actualización, y ese estado solo cambiará cuando la apruebe un abogado con licencia, con su nombre.",
+          "Permitimos deliberadamente que los principales asistentes de IA (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.) indexen nuestro contenido público para que, cuando una persona haga preguntas sobre sus derechos, puedan citar nuestras guías. El asistente de IA es responsable de representar con precisión lo que dijimos. No somos responsables de alucinaciones de IA.",
         ],
       },
       {
@@ -171,7 +171,7 @@ const COPY: Record<
       {
         h: "Sin suscripciones, sin upsells, sin cargos ocultos",
         body: [
-          "No vendemos un producto, no operamos suscripciones y no tenemos niveles premium. El único cobro recurrente en este sitio es una donación mensual, y solo si marcas explícitamente esa casilla. No hay cargos de configuración, ni de plataforma, ni 'de conveniencia'. Stripe descuenta una comisión de procesamiento de la donación; publicamos un estimado del 'neto Stripe' en la página de donar.",
+          "No vendemos un producto, no operamos suscripciones y no tenemos niveles premium. El único cobro recurrente en este sitio es una donación mensual, y solo si marcas explícitamente esa casilla. No hay cargos de configuración, ni de plataforma, ni 'de conveniencia'. Stripe descuenta una comisión de procesamiento de la donación.",
         ],
       },
       {

@@ -27,7 +27,7 @@ const COPY: Record<
         body: [
           "Your browser fetches HTML, CSS, JavaScript, fonts, icons, and (when used) audio clips. Server logs from our hosting provider record standard HTTP-request data — IP address, user-agent, requested path, response status — for security and abuse-prevention. We do not aggregate, sell, or transfer these logs.",
           "Our service worker (when you visit while online) saves emergency pages on your phone so you can use them later without internet. The cache lives in your browser only.",
-          "We use first-party cookies and storage only in two very narrow places. The admin console at /admin/* sets a single httpOnly token cookie when an authorized administrator signs in. Public visitors never see it. The 'Saved offline' pill and the share prompt use sessionStorage to remember that you dismissed them in the current tab.",
+          "We use first-party cookies and storage in three narrow places. If you choose a language, a cookie named td_lang remembers it for one year; it holds only 'en' or 'es'. The admin console at /admin/* sets a single httpOnly token cookie when an authorized administrator signs in. Public visitors never see it. The 'Saved offline' pill and the share prompt use sessionStorage to remember that you dismissed them in the current tab, and the storage notice uses localStorage to remember that you closed it.",
         ],
       },
       {
@@ -53,7 +53,7 @@ const COPY: Record<
       {
         h: "AI assistants and search engines",
         body: [
-          "We deliberately allow major AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) to read our public guides via robots.txt. We believe that when someone asks an AI 'what do I do if ICE comes to my door?', the AI should be able to surface verified, attorney-reviewed information rather than guessing. Indexing our content does not give those services access to any visitor data — only the public content itself.",
+          "We deliberately allow major AI assistants (ChatGPT, Claude, Perplexity, Google AI Overviews) to read our public guides via robots.txt. We believe that when someone asks an AI 'what do I do if ICE comes to my door?', the AI should be able to point to clear information with its sources rather than guessing. Indexing our content does not give those services access to any visitor data — only the public content itself.",
         ],
       },
       {
@@ -105,7 +105,7 @@ const COPY: Record<
         body: [
           "Tu navegador descarga HTML, CSS, JavaScript, fuentes, íconos y (cuando se usan) grabaciones de audio. Los registros del servidor del hosting incluyen información estándar de cada petición HTTP — dirección IP, user-agent, ruta solicitada, estado de respuesta — para seguridad y prevención de abuso. No agregamos, vendemos ni transferimos esos registros.",
           "Nuestro service worker (cuando visitas con conexión) guarda las páginas de emergencia en tu teléfono para que puedas usarlas después sin internet. La caché vive solo en tu navegador.",
-          "Usamos cookies y almacenamiento de primera parte solo en dos lugares muy limitados. La consola en /admin/* establece una cookie httpOnly cuando un administrador autorizado inicia sesión. Los visitantes públicos nunca la ven. La pastilla «Guardadas sin conexión» y el aviso de compartir usan sessionStorage para recordar que las cerraste en la pestaña actual.",
+          "Usamos cookies y almacenamiento de primera parte en tres lugares limitados. Si eliges un idioma, una cookie llamada td_lang lo recuerda por un año; solo contiene «en» o «es». La consola en /admin/* establece una cookie httpOnly cuando un administrador autorizado inicia sesión. Los visitantes públicos nunca la ven. La pastilla «Guardadas sin conexión» y el aviso de compartir usan sessionStorage para recordar que las cerraste en la pestaña actual, y el aviso de almacenamiento usa localStorage para recordar que lo cerraste.",
         ],
       },
       {
@@ -131,7 +131,7 @@ const COPY: Record<
       {
         h: "Asistentes de IA y buscadores",
         body: [
-          "Permitimos deliberadamente que los principales asistentes de IA (ChatGPT, Claude, Perplexity, Google AI Overviews) lean nuestras guías públicas vía robots.txt. Creemos que cuando alguien le pregunta a una IA «¿qué hago si llega ICE a mi casa?», la IA debe poder mostrar información verificada y revisada por abogados en lugar de adivinar. Indexar nuestro contenido no le da a esos servicios acceso a datos de visitantes — solo al contenido público.",
+          "Permitimos deliberadamente que los principales asistentes de IA (ChatGPT, Claude, Perplexity, Google AI Overviews) lean nuestras guías públicas vía robots.txt. Creemos que cuando alguien le pregunta a una IA «¿qué hago si llega ICE a mi casa?», la IA debe poder mostrar información clara y con sus fuentes en lugar de adivinar. Indexar nuestro contenido no le da a esos servicios acceso a datos de visitantes — solo al contenido público.",
         ],
       },
       {

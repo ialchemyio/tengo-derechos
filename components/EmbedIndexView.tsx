@@ -13,10 +13,10 @@ const COPY = {
   en: {
     title: "Embed our guides",
     intro:
-      "Drop a verified, attorney-reviewed Tengo Derechos guide card into your own website with a single iframe. Updates flow automatically when our content updates.",
+      "Drop a Tengo Derechos guide card into your own website with a single iframe. Updates flow automatically when our content updates.",
     why: "Why this exists",
     whyBody:
-      "Partner organizations — legal-aid clinics, immigrant-rights groups, public defenders, hospital social-work desks, public libraries, school district family centers — should not need to copy-paste our content into their own CMS. Embed it instead. Every embed always shows the most-recent attorney attestation, the current version, and a canonical link back to the full guide.",
+      "Partner organizations — legal-aid clinics, immigrant-rights groups, public defenders, hospital social-work desks, public libraries, school district family centers — should not need to copy-paste our content into their own CMS. Embed it instead. Every embed always shows the guide's current review status, the current version, and a canonical link back to the full guide.",
     available: "Available embeds",
     snippetLabel: "iframe snippet",
     technical: "Technical notes",
@@ -33,10 +33,10 @@ const COPY = {
   es: {
     title: "Integra nuestras guías",
     intro:
-      "Coloca una tarjeta de Tengo Derechos verificada y revisada por un abogado en tu propio sitio web con un solo iframe. Las actualizaciones llegan automáticamente cuando nuestro contenido cambia.",
+      "Coloca una tarjeta de Tengo Derechos en tu propio sitio web con un solo iframe. Las actualizaciones llegan automáticamente cuando nuestro contenido cambia.",
     why: "Por qué existe",
     whyBody:
-      "Las organizaciones aliadas — clínicas de ayuda legal, grupos de derechos de inmigrantes, defensores públicos, trabajadoras sociales hospitalarias, bibliotecas públicas, centros familiares de distritos escolares — no deben tener que copiar y pegar nuestro contenido a su propio CMS. Mejor que lo integren. Cada integración muestra siempre la atestación de abogado más reciente, la versión actual y un enlace canónico a la guía completa.",
+      "Las organizaciones aliadas — clínicas de ayuda legal, grupos de derechos de inmigrantes, defensores públicos, trabajadoras sociales hospitalarias, bibliotecas públicas, centros familiares de distritos escolares — no deben tener que copiar y pegar nuestro contenido a su propio CMS. Mejor que lo integren. Cada integración muestra siempre el estado de revisión actual de la guía, la versión actual y un enlace canónico a la guía completa.",
     available: "Integraciones disponibles",
     snippetLabel: "fragmento iframe",
     technical: "Notas técnicas",
