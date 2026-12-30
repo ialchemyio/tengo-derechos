@@ -34,14 +34,15 @@
 .btn--line { border-color: currentColor; }
 .btn--line:hover { background: #fdf6e9; border-color: #fdf6e9; color: #1f2c44; }
 
-/* still cards: the first paint, and the whole opening when there is no 3D */
-.space__fan { position: absolute; inset: 0 4% 0 54%; margin: 0; padding: 0; list-style: none; transition: opacity .8s; }
+/* still cards: the first paint, and the whole opening when there is no 3D. Side by side and below the sign over the door,
+   where the 3D ring stands: every word stays readable. All sizes follow the card's width (--w). */
+.space__fan { container-type: size; z-index: 1; position: absolute; inset: 0 4% 0 54%; margin: 0; padding: 0; list-style: none; transition: opacity .8s; }
 .is-ready .space__fan { opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
-.space__fan li { position: absolute; left: 50%; top: 50%; width: min(27%, 190px); aspect-ratio: .8; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); color: var(--ink); font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 75%; font-weight: 800; line-height: 1.02;
-  transform: translate(-50%, -50%) translateX(calc(var(--i) * 84%)) translateY(calc(var(--i) * var(--i) * 9px)) rotate(calc(var(--i) * 4deg)); z-index: calc(10 - var(--i) * var(--i)); box-shadow: 0 22px 44px rgb(0 0 0 / .3); }
+.space__fan li { --w: min(30cqw, 40cqh, 230px); position: absolute; left: 50%; top: 62%; width: var(--w); aspect-ratio: .8; padding: calc(var(--w) * .09); display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); color: var(--ink); font-family: var(--font-archivo), Arial, sans-serif; font-stretch: 75%; font-weight: 800; line-height: 1.02;
+  transform: translate(-50%, -50%) translateX(calc(var(--i) * 107%)) translateY(calc(var(--i) * var(--i) * 6px)) rotate(calc(var(--i) * 2deg)); box-shadow: 0 22px 44px rgb(0 0 0 / .3); }
 .space__fan .is-say { background: #a42a1c; color: #fff6ea; }
-.space__fan b { font-size: 2.7rem; }
-.space__fan span { font-size: clamp(1.15rem, 1.8vw, 1.65rem); }
+.space__fan b { font-size: calc(var(--w) * .2); }
+.space__fan span { font-size: calc(var(--w) * .132); }
 
 .space__intro, .space__room, .space__end { transition: opacity .6s, translate .9s var(--ease), visibility .6s; }
 .space__intro { position: relative; z-index: 11; align-self: center; margin-inline: var(--edge); padding-top: 40px; pointer-events: none; }
@@ -117,13 +118,14 @@
   .space { --edge: 20px; }
   :root:has(.cookie-notice) .space { --lift: 92px; }
   .space__fan { inset: 20px 0 48%; }
-  .space__fan li { width: min(34%, 150px); padding: 12px; }
-  .space__fan b { font-size: 1.6rem; }
-  .space__fan span { font-size: .95rem; }
+  .space__fan li { top: 60%; }
   .space__intro { align-self: end; padding: 0 0 calc(30px + var(--lift)); }
   .space__stage::before { inset: 38% 0 0; background: linear-gradient(transparent, rgb(20 18 38 / .86) 26%); }
   .space__intro > *, .space__intro p { max-width: none; }
-  .space__intro h1 { font-size: clamp(3.2rem, 15.5vw, 5.6rem); }
+  /* the longest line fills the width between the margins; the English one is longer */
+  .space { --fit: .172; }
+  .space:lang(en) { --fit: .155; }
+  .space__intro h1 { font-size: min((100vw - 40px) * var(--fit), 5.6rem); }
   .space__intro p { margin: 14px 0 20px; font-size: 1.0625rem; }
   .space__cta .btn { flex: 1 1 100%; }
   .space__stage::after { height: 56%; }

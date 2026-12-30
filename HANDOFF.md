@@ -1,5 +1,18 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (still opening): every word on the first screen is readable
+**WHAT** Branch `still-cards`. The still cards (shown while the 3D loads, and always without 3D) are now steps 2, 3 and 4 side by side below the "Esta es tu casa" sign, where the 3D ring stands (`components/space.css`, `components/Space.tsx`). The phone headline is sized to its longest line, and the opening carries `lang={locale}`. The 3D scene is unchanged.
+
+**WHY** Five overlapping cards hid up to 45% of a card's words on desktop and 95% on phones. In English, the headline and the help button ran off the right edge on every phone width from 320 to 430 px.
+
+**VERIFIED** New check in `scripts/check-space.mjs` ("still opening", 7 sizes, both languages): 14 of 14 fail on the old live site, 14 of 14 pass here. Rest of the suite passes; tsc and eslint clean. The smoothness check passed once (p95 16.8 ms), then failed at 33.4 ms with the computer under load; the live site measured the same at that moment. UNVERIFIED: real phones, Safari, Firefox.
+
+**FOUND, NOT FIXED** `/` (English) is sent with `<html lang="es">`, so screen readers use a Spanish voice for the rest of that page.
+
+**STATE** Merged to `main` and pushed on the owner's yes. To undo, go back to `d959f51`.
+
+**NEXT** Set the right page language on `/` and the other English pages, then look at the opening on a real phone.
+
 ## 2026-12-30: every page is its own canonical
 **WHAT** Live since 2026-12-30 (`fe57804`); on the live site 90 of 90 sitemap URLs are correct. `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
 

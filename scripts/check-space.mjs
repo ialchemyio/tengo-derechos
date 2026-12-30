@@ -123,6 +123,24 @@ async function still(name, w, h, path) {
   await p.screenshot({ path: `proof/page-${name}.jpg`, type: "jpeg", quality: 76, fullPage: true });
   await p.close();
 }
+// The still opening is what people see while the 3D loads, and all they see without it: every word on it must be readable.
+async function opening(w, h, path) {
+  const p = await open(w, h, { reduce: true, path }); await wait(1300);
+  const bad = await p.evaluate(() => {
+    const box = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
+    const cards = [...document.querySelectorAll(".space__fan li")], out = [];
+    cards.forEach((c, i) => {
+      if (c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1) out.push(`card ${i + 1} overflows`);
+      const t = box(c.querySelector("span"));
+      if (t.left < 0 || t.right > innerWidth) out.push(`card ${i + 1} leaves the screen`);
+      for (const o of cards) { const q = o.getBoundingClientRect(); if (o !== c && t.left < q.right && t.right > q.left && t.top < q.bottom && t.bottom > q.top) out.push(`card ${i + 1} is covered`); }
+    });
+    for (const e of document.querySelectorAll("#hero-title span, .space__cta .btn")) if (box(e).right > innerWidth || e.getBoundingClientRect().right > innerWidth) out.push(`"${e.textContent}" leaves the screen`);
+    return cards.length ? out : ["no cards"];
+  });
+  say(!bad.length, `still opening ${w}x${h} ${path}: every word readable`, bad.join(", "));
+  await p.close();
+}
 async function firstVisit(w, h) {
   const p = await open(w, h, { fresh: true }); await p.waitForSelector(".cookie-notice"); await wait(3000);
   const hit = await p.evaluate(() => { const a = document.querySelector(".btn--help"), r = a.getBoundingClientRect(); return [r.top + 3, r.bottom - 3].every((y) => a.contains(document.elementFromPoint(r.left + r.width / 2, y))); });
@@ -168,6 +186,7 @@ async function smooth() {
 try {
   if (!arg("shots")) await smooth(); // alone, so nothing else is using the GPU
   await Promise.all([walkThrough("desktop", 1440, 900), walkThrough("phone", 390, 844), ...(arg("shots") ? [] : [shareImage(), invite("desktop-en", 1440, 900, "/?lang=en&i=1", "en"), invite("phone-es", 390, 844, "/es?i=1", "es"), still("desktop", 1440, 900, "/es"), still("phone", 390, 844, "/es"), still("desktop-en", 1440, 900, "/"), firstVisit(390, 844), firstVisit(360, 640), firstVisit(1440, 900), firstVisit(844, 390), firstVisit(768, 1024), firstVisit(1100, 760)])]);
+  if (!arg("shots")) await Promise.all([[1600, 1000], [1280, 800], [768, 1024], [430, 932], [390, 844], [320, 640], [844, 390]].flatMap(([w, h]) => [opening(w, h, "/es"), opening(w, h, "/?lang=en")]));
 } catch (e) { say(false, "check stopped", e.message); }
 await b.close(); server?.kill();
 console.log(failed ? `\n${failed} FAILED` : "\nAll passed. Look at proof/sheet-*.jpg and proof/page-*.jpg. Real phones are still untested.");
