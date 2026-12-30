@@ -44,9 +44,16 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       className={`${inter.variable} ${newsreader.variable} h-full antialiased`}
     >
       <head>
+        {/* Reserve the home walk's scroll length before first paint, so nothing below it jumps (components/space.css). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(window.WebGL2RenderingContext&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.dataset.space="1"}catch(e){}`,
+          }}
+        />
         <link rel="manifest" href="/manifest.json" />
         <script
           type="application/ld+json"

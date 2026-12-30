@@ -63,8 +63,13 @@ export function OfflineStatus() {
     };
     window.addEventListener("beforeinstallprompt", onInstall);
 
+    let hide: ReturnType<typeof setTimeout> | undefined;
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.ready.then(() => setSwReady(true));
+      navigator.serviceWorker.ready.then(() => {
+        setSwReady(true);
+        // Said once, then out of the way: it sits over buttons on a phone.
+        hide = setTimeout(dismissSaved, 6000);
+      });
     }
 
     try {
@@ -74,6 +79,7 @@ export function OfflineStatus() {
     } catch {}
 
     return () => {
+      clearTimeout(hide);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("beforeinstallprompt", onInstall);
@@ -112,7 +118,7 @@ export function OfflineStatus() {
       {swReady && !savedDismissed ? (
         <div
           role="status"
-          className="pointer-events-auto fixed bottom-3 left-1/2 z-40 flex max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--brand-deep)] px-4 py-2 text-xs font-semibold text-white shadow-lg"
+          className="saved-pill pointer-events-auto fixed bottom-3 left-1/2 z-40 flex w-max max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--brand-deep)] px-4 py-2 text-xs font-semibold text-white shadow-lg"
         >
           <ShieldCheck className="h-4 w-4" aria-hidden />
           <span>{STRINGS.saved[locale]}</span>

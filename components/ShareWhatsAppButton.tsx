@@ -93,7 +93,7 @@ export function ShareWhatsAppButton({
         rel="noopener noreferrer"
         onClick={onClick}
         aria-label={ARIA[locale]}
-        className={`inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] font-bold text-white shadow-sm ring-1 ring-[#128C7E]/30 transition hover:-translate-y-0.5 hover:bg-[#128C7E] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 ${sizeCls} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] font-bold text-[#0b2318] shadow-sm ring-1 ring-[#128C7E]/30 transition hover:-translate-y-0.5 hover:bg-[#1fbd5a] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 ${sizeCls} ${className}`}
       >
         <WhatsAppGlyph size={size === "lg" ? 20 : 16} />
         {LABEL[locale]}

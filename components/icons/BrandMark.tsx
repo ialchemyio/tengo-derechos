@@ -45,7 +45,7 @@ export function BrandMark({
       height={size}
       alt={title}
       className={className}
-      style={{ display: "inline-block", flexShrink: 0 }}
+      style={{ display: "inline-block", flexShrink: 0, clipPath: "inset(3.4% round 19%)" }}
       loading="eager"
       decoding="async"
     />
