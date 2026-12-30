@@ -38,9 +38,10 @@ const PRECACHE_ASSETS = isAudioPwaCachingEnabled()
   ? [...STATIC_ASSETS, ...allClipUrls()]
   : STATIC_ASSETS;
 
-const VERSION =
-  process.env.NEXT_PUBLIC_BUILD_ID ||
-  `${pkg.version}-${new Date().toISOString().slice(0, 10)}`;
+// Must change on every build: guides are served from the visitor's saved copy, so an
+// unchanged version would leave them on old advice. The Dockerfile's default is "local".
+const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID;
+const VERSION = BUILD_ID && BUILD_ID !== "local" ? BUILD_ID : `${pkg.version}-${new Date().toISOString()}`;
 
 export function GET() {
   const body = `
