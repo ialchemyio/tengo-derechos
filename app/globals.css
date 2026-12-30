@@ -95,7 +95,7 @@ body::before {
 }
 
 @media print {
-  header, footer, .no-print { display: none !important; }
+  header, footer, .no-print, .cookie-notice, .saved-pill { display: none !important; }
   body { background: #fff; color: #000; }
   body::before { display: none; }
   /* Family preparedness plan print refinements */

@@ -23,7 +23,7 @@ export function StepFlow({
           className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-zinc-200"
         >
           <div className="flex items-start gap-4">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--wall)] text-base font-bold text-[var(--ink)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--wall)] text-base font-bold text-[var(--ink)] print:text-black print:ring-1 print:ring-black">
               {i + 1}
             </div>
             <div className="flex-1">

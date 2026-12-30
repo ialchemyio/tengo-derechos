@@ -137,7 +137,7 @@ export function OfflineStatus() {
         <button
           type="button"
           onClick={triggerInstall}
-          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-[var(--brand-deep)]"
+          className="no-print fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-[var(--brand-deep)]"
         >
           <Download className="h-4 w-4" aria-hidden />
           {STRINGS.install[locale]}
