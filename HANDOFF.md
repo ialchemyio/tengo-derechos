@@ -1,7 +1,26 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (later): launch, Next.js 16.5.3, new typeface, cinematic pass
+**WHAT**
+- `55270ee` Next.js 16.5.3 and patched dependencies. This and the 3D home below were merged to `main` and are live.
+- Branch `cinematic-polish`, merged to `main` after this note:
+  - Type: Archivo (variable, with its width axis) replaces Newsreader and Inter. Headings are the condensed heavy cut. Set in `app/layout.tsx`, `app/globals.css`, `components/space.css`, and by name in the canvas text in `lib/space-scene.ts`.
+  - Scene (`lib/space-scene.ts`, all in shaders): dawn clouds, air that glows toward the sun, shadow edges that soften with distance, dark room corners, bounced light and wall colour on the floor, plaster relief, reflections on car/glass/metal, highlight roll-off, a 3-second sunrise on load, a lens that opens in doorways.
+  - Page: room names as large titles over the picture, chapter bar, header that blends into the scene (`html[data-past]` switches it back), larger headings below.
+  - Share image (`app/api/og/route.tsx`) redrawn. Its font is `public/fonts/archivo-narrow-latin-700-normal.woff` (OFL, licence beside it) because next/og cannot read woff2 or variable fonts.
+
+**WHY** Owner asked for new fonts, a more cinematic home and a pass with the `ialchemyio/polish-skill` method.
+
+**VERIFIED** Node 22: `tsc`, `eslint`, `next build` exit 0; `node scripts/check-space.mjs` 63 passed, 0 failed, 95% of frames under 17 ms on a Mac; `npm audit --omit=dev` 0 vulnerabilities; routes compared with the live site.
+
+**STATE** UNVERIFIED: real phones, Safari, Firefox, Docker image. Dev-only dependencies still have npm advisories. Owner still has to confirm the Terms promises listed below. Rollback: `55270ee` (before this look), `8b3b862` (before the 3D home).
+
+**NEXT** Open the site on a real iPhone and a cheap Android and walk the whole house.
+
+**CONFLICTS** None.
+
 ## 2026-12-30: scroll-through 3D home page + polish
-**WHAT** Branch `scroll4d-home` (not merged, not deployed):
+**WHAT** Branch `scroll4d-home` (since merged and live):
 - `6b5f3e1` Terms, Privacy and Embed copy: removed claims that aren't true yet (attorney review, fiscal sponsor); disclosed the `td_lang` cookie.
 - `629809e` IndexNow paths under `/about`; removed three Permissions-Policy names Chrome doesn't know.
 - `d7f4d4a` New home. Scene: `lib/space-scene.ts`; rooms and steps: `lib/space.ts` (read from `lib/content.ts`); page shell: `components/Space.tsx`, `components/space.css`; sections below: `components/HomeView.tsx`. Also header, storage notice, saved-offline pill.
@@ -12,7 +31,7 @@
 
 **STATE** Reduced motion, Save-Data and no WebGL get a plain page. UNVERIFIED: real phones, Safari, Firefox, Docker image.
 - Build with Node 22. Node 26 breaks Turbopack's `next/font/google`. Use `npx next build` locally: `npm run build` also pings IndexNow when its key is set.
-- `next` 16.2.4 has published critical flaws, including one in `next/og`, which the public `/api/og` route uses. `npm audit` offers 16.5.3. Not upgraded. Whether this site can actually be exploited is UNVERIFIED.
+- `next` 16.2.4 has published critical flaws, including one in `next/og`, which the public `/api/og` route uses. `npm audit` offers 16.5.3. Upgraded later the same day, see above. Whether this site can actually be exploited is UNVERIFIED.
 - Terms still state things only the owner can confirm: 2-business-day cancellation, 30-day refunds, yearly report, venue, and the donate@/privacy@/hello@ mailboxes.
 
 **NEXT** On this branch: `npm i next@16.5.3 eslint-config-next@16.5.3`, read the release notes, rebuild on Node 22, run `npm run check:space`, check `/api/og`. Then merge to `main` (Coolify deploys it), `curl -sI https://tengoderechos.org/es`, and open it on a phone.
