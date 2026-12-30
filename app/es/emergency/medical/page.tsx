@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { EmergencyGuideView } from "@/components/EmergencyGuideView";
 import { getGuide } from "@/lib/content";
+import { languageAlternates } from "@/lib/seo";
 
 export const metadata = {
   title: "Ayuda médica sin seguro",
   description: "Cómo conseguir atención médica incluso sin seguro.",
+  alternates: languageAlternates("/es/emergency/medical"),
 };
 
 export default function Page() {

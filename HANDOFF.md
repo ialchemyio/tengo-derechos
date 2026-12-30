@@ -13,6 +13,20 @@
 
 **NEXT** Set the right page language on `/` and the other English pages, then look at the opening on a real phone.
 
+## 2026-12-30: every page is its own canonical
+**WHAT** On branch `claude/charming-hertz-c2f368`, not merged or deployed; it includes `main` up to `d959f51` (plaza). `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
+
+**WHY** Pages inherited `canonical: "/"` from the root layout, telling Google they were copies of the home page.
+
+**VERIFIED** Node 22 build, tsc, eslint. The check, run on the built site: 90 of 90 sitemap URLs correct, invite pages included (live site before: 3 of 88). Repeat after a deploy with `node scripts/check-canonicals.mjs https://tengoderechos.org`.
+
+**OPEN**
+- `og:url` (and the share title) has the same inherited-home-page problem on most pages. Not changed here because it alters share previews.
+- `/resources/submit` and `/es/resources/submit` are in the sitemap but marked noindex. Pick one.
+- `/` redirects to `/es` unless the visitor has the English cookie or `?lang=en`, so search engines can't reach the English home page at its canonical URL.
+
+**NEXT** With the owner's yes, merge to `main` (which deploys), then run the check on the live site.
+
 **CONFLICTS** None.
 
 ## 2026-12-30 (plaza): a square around the house, and a way to invite people
@@ -26,7 +40,7 @@
 
 **TRAP** Headless Chrome reports an 800x600 screen, so earlier "desktop" checks got the phone version of the scene. The check now sets a real screen size and fails if the full scene isn't used.
 
-**FOUND, NOT FIXED** About 55 live pages (e.g. `/es/prepare`) name the home page as their canonical URL, which tells Google not to list them separately.
+**FOUND** (fixed by the entry above) About 55 live pages (e.g. `/es/prepare`) name the home page as their canonical URL, which tells Google not to list them separately.
 
 **NEXT** Open the live site on a real phone and send one real WhatsApp invitation.
 

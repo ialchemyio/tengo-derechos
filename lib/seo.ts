@@ -63,14 +63,9 @@ export const baseMetadata: Metadata = {
     description: "Bilingual emergency rights and resource hub.",
     images: [ogImage],
   },
-  alternates: {
-    // Spanish-first: apex redirects new visitors to /es. Canonical still
-    // points to `/` so English versions of shared URLs remain the canonical
-    // English page; hreflang below sets Spanish as x-default so undetermined
-    // audiences (bots, indeterminate locale) land on the Spanish version.
-    canonical: "/",
-    languages: { en: "/", es: "/es", "x-default": "/es" },
-  },
+  // No `alternates` here on purpose: pages inherit whatever this sets, and a
+  // canonical of "/" told Google that every page was a copy of the home page.
+  // Each page sets its own with languageAlternates() or pageMetadata().
   // Search-engine ownership verification. Codes come from env so Coolify
   // can paste them in without a redeploy of code. Each is optional and the
   // tag is only emitted when the env var is set.
@@ -113,29 +108,10 @@ export function pageMetadata({
   locale: Locale;
 }): Metadata {
   const url = `${siteUrl}${path}`;
-  const enPath = path.startsWith("/es")
-    ? path === "/es"
-      ? "/"
-      : path.replace(/^\/es/, "")
-    : path;
-  const esPath = path.startsWith("/es")
-    ? path
-    : path === "/"
-      ? "/es"
-      : `/es${path}`;
   return {
     title,
     description,
-    alternates: {
-      canonical: url,
-      languages: {
-        en: `${siteUrl}${enPath}`,
-        es: `${siteUrl}${esPath}`,
-        // Spanish-first: undetermined-locale visitors get pointed at the
-        // Spanish version, matching the apex-redirect behavior.
-        "x-default": `${siteUrl}${esPath}`,
-      },
-    },
+    alternates: languageAlternates(path),
     openGraph: {
       title,
       description,
@@ -145,6 +121,21 @@ export function pageMetadata({
       images: [{ url: ogImage, width: 1200, height: 630, alt: title ?? orgName }],
     },
     twitter: { card: "summary_large_image", title, description, images: [ogImage] },
+  };
+}
+
+/**
+ * Canonical URL and language versions for the page at `path` ("/prepare" or "/es/prepare"). Every indexable page needs
+ * this; `node scripts/check-canonicals.mjs` checks them all.
+ */
+export function languageAlternates(path: string) {
+  const enPath = path.replace(/^\/es(?=\/|$)/, "") || "/";
+  const en = `${siteUrl}${enPath}`;
+  const es = `${siteUrl}/es${enPath === "/" ? "" : enPath}`;
+  return {
+    canonical: `${siteUrl}${path}`,
+    // Spanish-first: visitors whose language is unknown get the Spanish version, matching the redirect in proxy.ts.
+    languages: { en, es, "x-default": es },
   };
 }
 

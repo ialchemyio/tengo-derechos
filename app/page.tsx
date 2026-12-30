@@ -1,7 +1,7 @@
 import { HomeView } from "@/components/HomeView";
-import { homeCard } from "@/lib/seo";
+import { homeCard, languageAlternates } from "@/lib/seo";
 
-export const metadata = homeCard("en");
+export const metadata = { ...homeCard("en"), alternates: languageAlternates("/") };
 
 export default function Page() {
   return <HomeView locale="en" />;
