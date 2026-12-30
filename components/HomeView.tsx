@@ -4,7 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { TrustBanner } from "./TrustBanner";
 import { OfflineNotice } from "./OfflineNotice";
-import { ShareWhatsAppButton } from "./ShareWhatsAppButton";
+import { Invite } from "./Invite";
 import { Space } from "./Space";
 import { GuideTiles } from "./GuideTiles";
 import { Photo, PhotoNote } from "./Photo";
@@ -12,7 +12,6 @@ import { guides } from "@/lib/content";
 import { getStepClip } from "@/lib/audio";
 import { buildRooms } from "@/lib/space";
 import { dict, type Locale } from "@/lib/i18n";
-import { siteUrl } from "@/lib/seo";
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = dict[locale];
@@ -90,6 +89,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <Invite locale={locale} />
+
         <section className="bg-[var(--donate)] text-white">
           <div className="mx-auto flex max-w-[1288px] flex-col gap-8 px-5 py-14 sm:px-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-6">
@@ -103,12 +104,6 @@ export function HomeView({ locale }: { locale: Locale }) {
         </section>
 
         <div className="mx-auto max-w-[1288px] space-y-4 px-5 pt-14 sm:px-6">
-          <div className="flex flex-col items-start gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-display text-3xl font-extrabold leading-tight text-[var(--accent)]">
-              {es ? "Comparte estas guías con quien lo necesite." : "Share these guides with someone who needs them."}
-            </p>
-            <ShareWhatsAppButton url={`${siteUrl}${es ? "/es" : "/"}`} locale={locale} />
-          </div>
           <TrustBanner locale={locale} />
           <OfflineNotice locale={locale} />
           <PhotoNote locale={locale} />

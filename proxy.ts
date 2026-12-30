@@ -39,7 +39,8 @@ export function proxy(req: NextRequest) {
   // is ever touched.
   if (path === "/" && req.method === "GET") {
     const lang = req.cookies.get(LANG_COOKIE)?.value;
-    if (lang !== "en") {
+    // An English invitation (/?lang=en) opens in English without needing the cookie.
+    if (lang !== "en" && req.nextUrl.searchParams.get("lang") !== "en") {
       const esUrl = req.nextUrl.clone();
       esUrl.pathname = "/es";
       // 307 (Temporary) rather than 308 so search engines don't cache

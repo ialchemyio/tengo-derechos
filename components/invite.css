@@ -1,0 +1,47 @@
+/* Bring someone (components/Invite.tsx) and the sign to print (components/InviteSignView.tsx). Colors of the square: marigold, navy, paper. */
+.invite { scroll-margin-top: 60px; background: #f2b64c; color: #1f2c44; }
+.invite__in { max-width: 1288px; margin: auto; padding: 88px 24px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px 72px; }
+.invite h2 { font-family: var(--font-archivo), Arial, sans-serif; font-size: clamp(3rem, 5.6vw, 5.2rem); font-weight: 800; font-stretch: 75%; line-height: .94; text-wrap: balance; }
+.invite__lead { margin-top: 22px; max-width: 30em; font-size: 1.2rem; line-height: 1.5; }
+.invite__sign { margin-top: 34px; padding-top: 22px; border-top: 1px solid rgb(31 44 68 / .4); font-weight: 600; }
+.invite__sign a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: .22em; }
+.invite fieldset { display: flex; flex-wrap: wrap; gap: 10px; }
+.invite legend, .invite__note b { margin-bottom: 12px; font-weight: 700; }
+.invite label { position: relative; cursor: pointer; }
+.invite input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.invite label span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #1f2c44; border-radius: 4px; font-weight: 700; transition: background-color .2s, color .2s; }
+.invite label:hover span { background: #fdf6e9; }
+.invite input:checked + span { background: #1f2c44; color: #fdf6e9; }
+.invite input:focus-visible + span { outline: 3px solid #1f2c44; outline-offset: 3px; }
+.invite__note { margin: 18px 0; padding: 24px 28px 28px; background: #fdf6e9; }
+.invite__note b { display: block; font-size: .95rem; }
+.invite__note p { min-height: 7.6em; font-size: 1.2rem; line-height: 1.5; }
+.invite__note span { font-weight: 700; color: #8a3f12; overflow-wrap: anywhere; }
+.invite__send { display: flex; flex-wrap: wrap; gap: 10px; }
+.invite__privacy { margin-top: 16px; font-weight: 600; }
+@media (max-width: 860px) {
+  .invite__in { grid-template-columns: 1fr; padding: 60px 20px; gap: 34px; }
+  .invite__send .btn { flex: 1 1 40%; padding: 0 12px; }
+  .invite__send .btn--solid { flex-basis: 100%; }
+  .invite__note { padding: 20px; }
+  .invite__note p { min-height: 11em; font-size: 1.1rem; }
+}
+
+.sign { max-width: 760px; margin: 32px auto 0; background: #fdf6e9; color: #1f2c44; border: 1px solid #ddcdb2; text-align: center; }
+.sign__cut { display: block; width: 100%; height: auto; }
+.sign__body { padding: 26px 40px 40px; }
+.sign h2 { font-family: var(--font-archivo), Arial, sans-serif; font-size: clamp(3.4rem, 11vw, 6.6rem); font-weight: 800; font-stretch: 75%; line-height: .92; }
+.sign h2 + p { margin-top: 8px; font-size: 1.7rem; font-weight: 700; }
+.sign__what { margin: 26px 0 22px; font-size: 1.25rem; line-height: 1.45; }
+.sign__qr { display: block; width: 230px; height: 230px; margin: 0 auto 14px; }
+.sign__url { font-family: var(--font-archivo), Arial, sans-serif; font-size: 2.1rem; font-weight: 800; font-stretch: 75%; }
+.sign__free { margin-top: 6px; font-weight: 600; }
+@media print {
+  .sign { border: 0; margin: 0 auto; max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; break-inside: avoid; }
+  html:has(.sign), :has(.sign) > body { min-height: 0; height: auto; }
+  main:has(.sign) { padding-block: 0; }
+  main:has(.sign) ~ * { display: none !important; }
+  .sign__qr { width: 320px; height: 320px; }
+  .sign__body { padding: 20px 20px 0; }
+  .sign h2 { font-size: 6.4rem; }
+}
