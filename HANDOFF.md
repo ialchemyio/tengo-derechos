@@ -1,5 +1,20 @@
 # Handoff (newest on top)
 
+## 2026-12-30 (later still): guide pages match the home page
+**WHAT** On branch `guide-images`. The four emergency guides open with the same picture and wall color as the tile that leads to them; `/emergency` uses the same four tiles as the home page. Shared pieces: `components/GuideTiles.tsx`, `components/Photo.tsx`, `components/photos.css`. `ScenarioCard` removed (nothing used it any more). The AI-picture note is on all of these pages. Version 0.1.1, so returning visitors' offline copy refreshes even on a same-day deploy.
+
+**WHY** Owner asked for the guide pages to get the home page's pictures. The same picture is reused on purpose: it tells people they landed in the right place. No new images were made.
+
+**FIXED ON THE WAY** Quick Exit covered part of the language button on phones. The "1. Stay calm" pill is gone: it competed with the real step 1 (e.g. "call 911"). "Show text" under the audio was too faint; the page top is now inside `<main>`.
+
+**VERIFIED** tsc, eslint, build; the 63 home checks; 30 guide-page loads (10 pages at 1440, 390 and 320 px): no accessibility findings, console errors or sideways scroll. UNVERIFIED: real phones, Safari, Firefox.
+
+**TRAP** Keep `loading="lazy"` in `Photo`: an eager image is fetched early by every page that links to it, and fails the home check.
+
+**NEXT** Look at a guide on a real phone. Every guide still says "No verificado": a real attorney review is the biggest gap.
+
+**CONFLICTS** None.
+
 ## 2026-12-30: photographs on the home page
 **WHAT** Five AI-made pictures in `public/photos/` (two widths each, WebP), placed by `Photo` in `components/HomeView.tsx`: one per guide tile and one on the family plan box. Styles in `components/space.css` (`.rooms img`, `.plan img`). Tile icons removed. A line above the footer says the pictures are AI illustrations and show no real people. The lawyer page fix (`88461d5`) is also live.
 

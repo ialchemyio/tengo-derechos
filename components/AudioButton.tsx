@@ -109,8 +109,8 @@ export function AudioButton({
         {playing ? (locale === "es" ? "Reproduciendo" : "Playing") : ""}
       </span>
       {transcript ? (
-        <details className="text-[11px] text-zinc-500">
-          <summary className="cursor-pointer hover:text-zinc-700">
+        <details className="text-xs text-zinc-700">
+          <summary className="cursor-pointer hover:text-zinc-900">
             {transcriptLabel}
           </summary>
           <p className="mt-1 italic">{transcript}</p>

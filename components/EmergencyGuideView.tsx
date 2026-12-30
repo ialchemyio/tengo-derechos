@@ -1,11 +1,14 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Phone, Save, ArrowLeft, ShieldAlert } from "lucide-react";
+import { Phone, Save, ArrowLeft } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { dict } from "@/lib/i18n";
 import type { EmergencyGuide } from "@/lib/content";
 import { pick } from "@/lib/content";
 import { getEffectiveReview } from "@/lib/attestations";
 import { howToJsonLd, breadcrumbJsonLd, speakableJsonLd, siteUrl } from "@/lib/seo";
+import { PAINT } from "@/lib/space";
+import { Photo, PhotoNote } from "./Photo";
 import { StepFlow } from "./StepFlow";
 import { TrustBanner } from "./TrustBanner";
 import { SourcesList } from "./SourcesList";
@@ -24,6 +27,7 @@ export async function EmergencyGuideView({
   locale: Locale;
 }) {
   const t = dict[locale];
+  const paint = PAINT[guide.slug] ?? PAINT["ice-at-door"];
   const review = await getEffectiveReview(guide.slug, guide);
   const emergencyHref = locale === "es" ? "/es/emergency" : "/emergency";
   const resourcesHref = locale === "es" ? "/es/resources" : "/resources";
@@ -51,51 +55,32 @@ export async function EmergencyGuideView({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(speakable) }}
       />
       <QuickExitButton label={t.quickExit} />
-      <div className="relative overflow-hidden bg-gradient-to-br from-[var(--danger-deep)] via-[var(--danger)] to-[#7d1a0e] text-white">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "radial-gradient(currentColor 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-          }}
-        />
-        {/* Right edge of this row stays clear so the fixed Quick Exit
-            button (top-4 right-4 z-50) doesn't overlap the language
-            toggle. Both controls live on the LEFT here. */}
-        <div className="relative mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3 pr-32 sm:pr-36">
+      <main className="w-full" style={{ "--wall": paint.wall, "--ink": paint.ink } as CSSProperties}>
+      <div className={`guide-top guide-top--${guide.slug}`}>
+        <Photo name={guide.slug} sizes="(max-width: 768px) 100vw, 52vw" />
+        {/* The right of this row stays clear for the fixed Quick Exit button. */}
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-4 pr-40 no-print">
           <Link
             href={emergencyHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90 ring-1 ring-white/20 hover:bg-white/15 hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-white/90 px-2.5 text-sm font-medium text-[var(--accent)] hover:bg-white sm:px-3"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            {t.backEmergency}
+            <span className="max-sm:sr-only">{t.backEmergency}</span>
           </Link>
           <LanguageToggle />
         </div>
-        <div className="relative mx-auto max-w-5xl px-4 pb-7">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="mt-1 h-8 w-8 shrink-0 opacity-95" aria-hidden />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-                  {pick(locale, guide.title)}
-                </h1>
-                <ReviewBadge reviewed={review.reviewed} locale={locale} />
-              </div>
-              <p className="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                {pick(locale, guide.intro)}
-              </p>
-              <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-base font-bold ring-1 ring-white/20">
-                1. {t.stayCalm}.
-              </p>
-            </div>
+        <div className="mx-auto max-w-5xl px-4 pb-7 pt-20 md:pb-14 md:pt-16">
+          <div className="md:max-w-[52%]">
+            <h1 className="font-display text-4xl font-extrabold leading-[.98] tracking-tight sm:text-6xl">
+              {pick(locale, guide.title)}
+            </h1>
+            <p className="mt-3 text-base font-medium sm:text-lg">{pick(locale, guide.intro)}</p>
+            <p className="mt-3"><ReviewBadge reviewed={review.reviewed} locale={locale} /></p>
           </div>
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-3xl px-4 py-6">
+      <div className="mx-auto max-w-3xl px-4 py-6">
         <div className="mb-5 flex justify-end no-print">
           <ShareWhatsAppButton url={pageUrl} locale={locale} size="sm" />
         </div>
@@ -162,6 +147,8 @@ export async function EmergencyGuideView({
             {t.seeResourcesNearby}
           </Link>
         </div>
+        <div className="mt-6"><PhotoNote locale={locale} /></div>
+      </div>
       </main>
     </>
   );

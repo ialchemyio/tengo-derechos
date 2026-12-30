@@ -59,6 +59,7 @@ const CACHE_FIRST_PREFIXES = [
   "/es/emergency/",
   "/icons/",
   "/audio/",
+  "/photos/",
   "/_next/static/",
   "/manifest.json",
 ];

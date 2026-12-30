@@ -1,25 +1,18 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, Heart, Volume2 } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { TrustBanner } from "./TrustBanner";
 import { OfflineNotice } from "./OfflineNotice";
 import { ShareWhatsAppButton } from "./ShareWhatsAppButton";
 import { Space } from "./Space";
+import { GuideTiles } from "./GuideTiles";
+import { Photo, PhotoNote } from "./Photo";
 import { guides } from "@/lib/content";
-import { getStepClip, hasAudioForGuide } from "@/lib/audio";
+import { getStepClip } from "@/lib/audio";
 import { buildRooms } from "@/lib/space";
 import { dict, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
-
-/** AI-made illustrations in public/photos, two widths each. Decorative: the words beside them carry the meaning. */
-function Photo({ name, sizes, widths = [560, 1000] }: { name: string; sizes: string; widths?: number[] }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed; nothing for the optimizer to do
-    <img src={`/photos/${name}-${widths[0]}.webp`} srcSet={widths.map((w) => `/photos/${name}-${w}.webp ${w}w`).join(", ")} sizes={sizes} alt="" loading="lazy" decoding="async" />
-  );
-}
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = dict[locale];
@@ -53,21 +46,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               <ArrowRight size={18} aria-hidden />
             </Link>
           </div>
-          <div className="rooms">
-            {rooms.map((r) => (
-                <Link key={r.slug} href={r.href} style={{ "--wall": r.wall, "--ink": r.ink } as CSSProperties}>
-                  <Photo name={r.slug} sizes="(max-width: 960px) 50vw, 25vw" />
-                  <div>
-                    <h3>{r.name}</h3>
-                    <p className="mt-3 flex items-center gap-2">
-                      {r.cards.length} {es ? "pasos" : "steps"}
-                      {hasAudioForGuide(r.slug, locale) ? <><span aria-hidden>·</span><Volume2 className="shrink-0" size={18} aria-hidden /><span className="max-sm:sr-only">Audio</span></> : null}
-                      <ArrowRight className="ml-auto shrink-0" size={24} aria-hidden />
-                    </p>
-                  </div>
-                </Link>
-            ))}
-          </div>
+          <GuideTiles rooms={rooms} locale={locale} />
         </section>
 
         <section className="mx-auto grid max-w-[1288px] gap-x-16 gap-y-10 px-5 py-16 sm:px-6 sm:py-24 md:grid-cols-[1.1fr_1fr]">
@@ -132,9 +111,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
           <TrustBanner locale={locale} />
           <OfflineNotice locale={locale} />
-          <p className="text-sm text-[var(--muted)]">
-            {es ? "Las imágenes son ilustraciones hechas con IA. No muestran a personas reales." : "The pictures are illustrations made with AI. They do not show real people."}
-          </p>
+          <PhotoNote locale={locale} />
         </div>
       </main>
       <SiteFooter locale={locale} />
