@@ -1,5 +1,25 @@
 # Handoff (newest on top)
 
+## 2026-12-30: every page is its own canonical
+**WHAT** On branch `claude/charming-hertz-c2f368`, not merged or deployed. `languageAlternates(path)` in `lib/seo.ts` gives a page its canonical and its en/es/x-default links; `pageMetadata` uses it too. Every sitemap page now sets its own. The root layout no longer sets a canonical, so a page that forgets has none instead of the home page's. New check: `scripts/check-canonicals.mjs`.
+
+**WHY** Pages inherited `canonical: "/"` from the root layout, telling Google they were copies of the home page.
+
+**VERIFIED** Node 22 build, tsc, eslint. The check, run on the built site: 88 of 88 sitemap URLs correct (live site before: 3 of 88). Repeat after a deploy with `node scripts/check-canonicals.mjs https://tengoderechos.org`.
+
+**MERGING WITH `plaza`** `app/page.tsx`, `app/es/page.tsx` and this file will conflict; `lib/seo.ts` and `app/sitemap.ts` merge cleanly.
+- `app/page.tsx`: keep both, `export const metadata = { ...homeCard("en"), alternates: languageAlternates("/") };`. Taking only plaza's side leaves the English home page with no canonical.
+- `app/es/page.tsx`: take plaza's side.
+
+**OPEN**
+- `og:url` (and the share title) has the same inherited-home-page problem on most pages. Not changed here because it alters share previews.
+- `/resources/submit` and `/es/resources/submit` are in the sitemap but marked noindex. Pick one.
+- `/` redirects to `/es` unless the visitor has the English cookie, so search engines can't reach the English home page at its canonical URL.
+
+**NEXT** Merge after `plaza`, rerun the check, then deploy with the owner's yes.
+
+**CONFLICTS** None.
+
 ## 2026-12-30 (last of the day): saved guides refresh on every deploy
 **WHAT** `app/sw.js/route.ts`: the offline cache version now falls back to the build time when `NEXT_PUBLIC_BUILD_ID` is missing or "local" (the Dockerfile default, which is what production was using). The guide pages below are live too (`5ea95cc`).
 

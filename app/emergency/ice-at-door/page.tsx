@@ -1,10 +1,12 @@
 import { EmergencyGuideView } from "@/components/EmergencyGuideView";
 import { getGuide } from "@/lib/content";
 import { notFound } from "next/navigation";
+import { languageAlternates } from "@/lib/seo";
 
 export const metadata = {
   title: "ICE at your door",
   description: "What to do if immigration officers come to your home.",
+  alternates: languageAlternates("/emergency/ice-at-door"),
 };
 
 export default function Page() {

@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import { RightsTopicView } from "@/components/RightsTopicView";
 import { getRightsTopic } from "@/lib/rights";
+import { languageAlternates } from "@/lib/seo";
 
 const topic = getRightsTopic("medical");
 
-export const metadata = { title: topic ? topic.title.en : "Rights" };
+export const metadata = { title: topic ? topic.title.en : "Rights", alternates: languageAlternates("/rights/medical") };
 
 export default function Page() {
   if (!topic) notFound();

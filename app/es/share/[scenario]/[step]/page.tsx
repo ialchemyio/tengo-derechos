@@ -4,9 +4,8 @@ import {
   SHARE_SCENARIOS,
   getStepContent,
   shareUrlFor,
-  type ShareScenario,
 } from "@/lib/share";
-import { siteUrl } from "@/lib/seo";
+import { languageAlternates, siteUrl } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ scenario: string; step: string }>;
@@ -33,13 +32,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${content.command} · Tengo Derechos`,
     description: "Conoce tus derechos — guía paso a paso de emergencia.",
-    alternates: {
-      canonical: url,
-      languages: {
-        en: shareUrlFor(content.scenario as ShareScenario, content.stepNumber, "en"),
-        es: shareUrlFor(content.scenario as ShareScenario, content.stepNumber, "es"),
-      },
-    },
+    alternates: languageAlternates(new URL(url).pathname),
     openGraph: {
       title: content.command,
       description: content.guide.title.es,
