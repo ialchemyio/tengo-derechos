@@ -1,7 +1,7 @@
 import { TeamView } from "@/components/TeamView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Equipo y asesores", alternates: languageAlternates("/es/about/team") };
+export const metadata = pageMetadata({ title: "Equipo y asesores", path: "/es/about/team" });
 
 export default function Page() {
   return <TeamView locale="es" />;

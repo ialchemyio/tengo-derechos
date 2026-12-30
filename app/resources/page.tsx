@@ -1,11 +1,11 @@
 import { ResourcesPageView } from "@/components/ResourcesPageView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Community resources",
   description: "Find legal aid, clinics, hotlines, and more.",
-  alternates: languageAlternates("/resources"),
-};
+  path: "/resources",
+});
 
 export default async function Page({
   searchParams,

@@ -1,7 +1,7 @@
 import { PressView } from "@/components/PressView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Prensa", alternates: languageAlternates("/es/press") };
+export const metadata = pageMetadata({ title: "Prensa", path: "/es/press" });
 
 export default function Page() {
   return <PressView locale="es" />;

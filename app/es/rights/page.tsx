@@ -1,7 +1,7 @@
 import { RightsHubView } from "@/components/RightsHubView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Conoce tus derechos", alternates: languageAlternates("/es/rights") };
+export const metadata = pageMetadata({ title: "Conoce tus derechos", path: "/es/rights" });
 
 export default function Page() {
   return <RightsHubView locale="es" />;

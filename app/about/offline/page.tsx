@@ -1,7 +1,7 @@
 import { AboutOfflineView } from "@/components/AboutOfflineView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "How offline mode works", alternates: languageAlternates("/about/offline") };
+export const metadata = pageMetadata({ title: "How offline mode works", path: "/about/offline" });
 
 export default function Page() {
   return <AboutOfflineView locale="en" />;

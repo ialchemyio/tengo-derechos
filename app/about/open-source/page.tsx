@@ -1,7 +1,7 @@
 import { OpenSourceView } from "@/components/OpenSourceView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Open source", alternates: languageAlternates("/about/open-source") };
+export const metadata = pageMetadata({ title: "Open source", path: "/about/open-source" });
 
 export default function Page() {
   return <OpenSourceView locale="en" />;

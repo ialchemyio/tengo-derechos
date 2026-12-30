@@ -1,7 +1,7 @@
 import { AboutView } from "@/components/AboutView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Sobre nosotros", alternates: languageAlternates("/es/about") };
+export const metadata = pageMetadata({ title: "Sobre nosotros", path: "/es/about" });
 
 export default function Page() {
   return <AboutView locale="es" />;

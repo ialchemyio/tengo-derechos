@@ -1,11 +1,11 @@
 import { SubmitResourceView } from "@/components/SubmitResourceView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Sugerir un recurso",
   robots: { index: false, follow: false },
-  alternates: languageAlternates("/es/resources/submit"),
-};
+  path: "/es/resources/submit",
+});
 
 export default function Page() {
   return <SubmitResourceView locale="es" />;

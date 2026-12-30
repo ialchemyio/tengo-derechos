@@ -1,7 +1,7 @@
 import { LawyersView } from "@/components/LawyersView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Find a lawyer", alternates: languageAlternates("/lawyers") };
+export const metadata = pageMetadata({ title: "Find a lawyer", path: "/lawyers" });
 
 export default function Page() {
   return <LawyersView locale="en" />;

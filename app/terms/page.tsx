@@ -6,7 +6,6 @@ export const metadata = pageMetadata({
   description:
     "Plain-language Terms of Use for Tengo Derechos: how the site may be used, donation terms, AI disclosures, and governing law.",
   path: "/terms",
-  locale: "en",
 });
 
 export default function Page() {

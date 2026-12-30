@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { EmergencyGuideView } from "@/components/EmergencyGuideView";
 import { getGuide } from "@/lib/content";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "ICE en tu puerta",
   description: "Qué hacer si oficiales de inmigración llegan a tu casa.",
-  alternates: languageAlternates("/es/emergency/ice-at-door"),
-};
+  path: "/es/emergency/ice-at-door",
+});
 
 export default function Page() {
   const guide = getGuide("ice-at-door");

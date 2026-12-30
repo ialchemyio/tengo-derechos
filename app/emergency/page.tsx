@@ -1,11 +1,11 @@
 import { EmergencyHubView } from "@/components/EmergencyHubView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Emergency help",
   description: "Step-by-step emergency guides for families.",
-  alternates: languageAlternates("/emergency"),
-};
+  path: "/emergency",
+});
 
 export default function Page() {
   return <EmergencyHubView locale="en" />;

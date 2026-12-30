@@ -1,7 +1,7 @@
 import { TransparencyView } from "@/components/TransparencyView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Transparency", alternates: languageAlternates("/about/transparency") };
+export const metadata = pageMetadata({ title: "Transparency", path: "/about/transparency" });
 
 export default function Page() {
   return <TransparencyView locale="en" />;

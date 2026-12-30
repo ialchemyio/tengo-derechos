@@ -1,7 +1,7 @@
 import { SecurityView } from "@/components/SecurityView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Seguridad", alternates: languageAlternates("/es/about/security") };
+export const metadata = pageMetadata({ title: "Seguridad", path: "/es/about/security" });
 
 export default function Page() {
   return <SecurityView locale="es" />;

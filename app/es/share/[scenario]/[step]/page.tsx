@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
   const ogUrl = `${siteUrl}/api/og?title=${ogTitle}&subtitle=${ogSub}&step=${content.stepNumber}&scenario=${content.scenario}&locale=es`;
   const url = shareUrlFor(content.scenario, content.stepNumber, "es");
   return {
-    title: `${content.command} · Tengo Derechos`,
+    title: content.command,
     description: "Conoce tus derechos — guía paso a paso de emergencia.",
     alternates: languageAlternates(new URL(url).pathname),
     openGraph: {

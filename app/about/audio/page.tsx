@@ -1,7 +1,7 @@
 import { AboutAudioView } from "@/components/AboutAudioView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "About audio", alternates: languageAlternates("/about/audio") };
+export const metadata = pageMetadata({ title: "About audio", path: "/about/audio" });
 
 export default function Page() {
   return <AboutAudioView locale="en" />;

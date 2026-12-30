@@ -1,7 +1,7 @@
 import { DisclaimerView } from "@/components/DisclaimerView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Disclaimer", alternates: languageAlternates("/disclaimer") };
+export const metadata = pageMetadata({ title: "Disclaimer", path: "/disclaimer" });
 
 export default function Page() {
   return <DisclaimerView locale="en" />;

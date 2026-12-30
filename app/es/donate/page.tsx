@@ -1,11 +1,11 @@
 import { DonateView } from "@/components/DonateView";
-import { languageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Donar",
   description: "Apoya a Tengo Derechos.",
-  alternates: languageAlternates("/es/donate"),
-};
+  path: "/es/donate",
+});
 
 export default function Page() {
   return <DonateView locale="es" />;

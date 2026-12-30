@@ -96,31 +96,29 @@ export function homeCard(locale: Locale): Metadata {
   };
 }
 
-export function pageMetadata({
-  title,
-  description,
-  path,
-  locale,
-}: {
-  title?: string;
+/**
+ * Everything a page tells browsers, search engines and share previews about itself. Without its own `openGraph`, a page
+ * shared on WhatsApp shows the home page's title and link; `node scripts/check-canonicals.mjs` checks both.
+ */
+export function pageMetadata({ title, description, path, robots }: {
+  title: string;
   description?: string;
   path: string;
-  locale: Locale;
+  robots?: Metadata["robots"];
 }): Metadata {
-  const url = `${siteUrl}${path}`;
+  const es = /^\/es(\/|$)/.test(path);
+  const about = description ?? (es
+    ? "Tus derechos, paso por paso. Gratis, en español e inglés."
+    : "Your rights, step by step. Free, in English and Spanish.");
+  const image = `${siteUrl}/api/og?${new URLSearchParams({ title, subtitle: about, locale: es ? "es" : "en" })}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
     title,
-    description,
+    description: about,
+    ...(robots ? { robots } : {}),
     alternates: languageAlternates(path),
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "article",
-      locale: locale === "es" ? "es_US" : "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title ?? orgName }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [ogImage] },
+    openGraph: { type: "article", title, description: about, url: `${siteUrl}${path}`, siteName: orgName, locale: es ? "es_US" : "en_US", images },
+    twitter: { card: "summary_large_image", title, description: about, images },
   };
 }
 
